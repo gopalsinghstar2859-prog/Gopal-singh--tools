@@ -3,98 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unix Timestamp Converter - Free Tool</title>
+<title>OPML to JSON Converter - Free Tool</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;padding:15px}
-.container{max-width:750px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h1{text-align:center;color:#667eea;font-size:26px}
+body{background:linear-gradient(135deg,#11998e,#38ef7d);min-height:100vh;padding:15px}
+.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+h1{text-align:center;color:#11998e;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 20px;font-size:14px}
-.live{background:#111;color:#00ff88;text-align:center;padding:16px;border-radius:14px;font-size:20px;font-weight:700;margin-bottom:20px}
-.live small{display:block;color:#aaa;font-size:12px;margin-top:4px}
-.box{background:#f8f9ff;border:2px solid #eef0ff;border-radius:14px;padding:16px;margin-bottom:15px}
-.box h3{color:#333;font-size:16px;margin-bottom:12px}
-input,select{width:100%;padding:13px;border:2px solid #e5e5e5;border-radius:10px;font-size:15px;outline:none;margin-bottom:10px}
-input:focus{border-color:#667eea}
-button{width:100%;background:#667eea;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
-button:hover{background:#5a67d8}
-.result{background:#e8ffe8;border:1px dashed #4caf50;padding:12px;border-radius:10px;margin-top:10px;font-size:14px;line-height:1.8;word-break:break-all}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:500px){.row{grid-template-columns:1fr}}
-.how{background:#fff8e1;padding:14px;border-radius:12px;margin-top:10px;font-size:14px;line-height:1.7}
+.tabs{display:flex;gap:10px;margin-bottom:15px}
+.tab{flex:1;text-align:center;padding:12px;border-radius:10px;background:#f1f1f1;cursor:pointer;font-weight:700;font-size:14px}
+.tab.active{background:#11998e;color:#fff}
+textarea{width:100%;height:220px;padding:14px;border:2px solid #eee;border-radius:12px;font-size:13px;outline:none;font-family:monospace;resize:vertical}
+textarea:focus{border-color:#11998e}
+.upload{border:2px dashed #11998e;border-radius:12px;padding:20px;text-align:center;margin-bottom:15px;background:#f0fffe;cursor:pointer}
+.upload input{display:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+button{flex:1;min-width:130px;padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn-convert{background:#11998e;color:#fff}
+.btn-copy{background:#111;color:#fff}
+.btn-down{background:#ff9800;color:#fff}
+.btn-clear{background:#eee;color:#333}
+button:hover{opacity:.9}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.stat{flex:1;min-width:100px;background:#f8f9ff;border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:#11998e}
+.stat span{font-size:12px;color:#666}
+#output{width:100%;height:280px;padding:14px;border:2px solid #e8ffe8;border-radius:12px;font-size:13px;font-family:monospace;background:#fafffa;display:none}
+.sample{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+.sample b{color:#e65100}
+.opt{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.opt label{display:flex;gap:5px;align-items:center;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>⏰ Unix Timestamp Converter</h1>
-<p class="sub">Timestamp ↔ Date - दोनों तरफ Convert करो, Free</p>
+<h1>🔄 OPML to JSON Converter</h1>
+<p class="sub">OPML File डालो, JSON बन जाएगा - 100% Free, सब कुछ Browser में ही होगा</p>
 
-<div class="live">
-<span id="liveTs">--</span>
-<small>CURRENT UNIX TIMESTAMP - LIVE</small>
+<div class="tabs">
+<div class="tab active" onclick="showTab('paste',this)">📋 Paste OPML</div>
+<div class="tab" onclick="showTab('file',this)">📁 Upload File</div>
+<div class="tab" onclick="showTab('sample',this)">✨ Sample Try करो</div>
 </div>
 
-<div class="row">
-<div class="box">
-<h3>1. Timestamp → Date</h3>
-<input type="number" id="tsInput" placeholder="e.g. 1700000000">
-<select id="tsUnit">
-<option value="1000">Seconds (10 digit)</option>
-<option value="1">Milliseconds (13 digit)</option>
-</select>
-<button onclick="tsToDate()">Convert To Date</button>
-<div id="tsResult" class="result" style="display:none"></div>
+<div id="pasteBox">
+<textarea id="opmlInput" placeholder="अपना OPML यहाँ Paste करो...&#10;&#10;<?xml version=&quot;1.0&quot;?>&#10;<opml version=&quot;2.0&quot;>&#10;  <head><title>My Feeds</title></head>&#10;  <body>&#10;    <outline text=&quot;Tech&quot; xmlUrl=&quot;https://example.com/rss&quot; />&#10;  </body>&#10;</opml>"></textarea>
 </div>
 
-<div class="box">
-<h3>2. Date → Timestamp</h3>
-<input type="datetime-local" id="dateInput">
-<button onclick="dateToTs()">Convert To Timestamp</button>
-<div id="dateResult" class="result" style="display:none"></div>
+<div id="fileBox" style="display:none">
+<div class="upload" onclick="document.getElementById('fileInput').click()">
+📁 यहाँ Click करके OPML File चुनो<br><small>.opml / .xml file चलेगी</small>
+<input type="file" id="fileInput" accept=".opml,.xml,.txt" onchange="loadFile(event)">
 </div>
-</div>
-
-<div class="box">
-<h3>3. अभी का Time</h3>
-<button onclick="useNow()">Use Current Time</button>
-<div id="nowResult" class="result" style="display:none"></div>
+<p id="fileName" style="text-align:center;font-size:13px;color:#11998e"></p>
 </div>
 
-<div class="how">
-<b>क्या है Unix Timestamp?</b><br>
-1 Jan 1970 से अब तक के Total Seconds को Unix Timestamp बोलते हैं। Developer और Website इसी से Time Save करते हैं।
+<div id="sampleBox" style="display:none">
+<div class="sample"><b>Sample OPML लोड हो गया है, नीचे Convert दबाओ</b><br>इसमें 2 Folder + 4 Feeds हैं, देखो कैसा JSON बनता है।</div>
+</div>
+
+<div class="opt">
+<label><input type="checkbox" id="pretty" checked> Pretty Print (सुंदर JSON)</label>
+<label><input type="checkbox" id="keepAttr" checked> Attributes रखो</label>
+<label><input type="checkbox" id="onlyFeeds"> सिर्फ Feeds दिखाओ</label>
+</div>
+
+<div class="btn-row">
+<button class="btn-convert" onclick="convertOPML()">Convert to JSON →</button>
+<button class="btn-copy" onclick="copyJSON()">Copy JSON</button>
+<button class="btn-down" onclick="downloadJSON()">Download .json</button>
+<button class="btn-clear" onclick="clearAll()">Clear</button>
+</div>
+
+<div class="stats" id="stats" style="display:none">
+<div class="stat"><b id="cTotal">0</b><span>Total Outlines</span></div>
+<div class="stat"><b id="cFeeds">0</b><span>Feeds (xmlUrl)</span></div>
+<div class="stat"><b id="cFolders">0</b><span>Folders</span></div>
+<div class="stat"><b id="cSize">0</b><span>JSON Size</span></div>
+</div>
+
+<textarea id="output" readonly placeholder="JSON यहाँ आएगा..."></textarea>
+
+<div class="sample">
+<b>कैसे Use करें?</b><br>
+1. OPML Paste करो या File Upload करो<br>
+2. Convert दबाओ<br>
+3. Copy या Download कर लो - हो गया<br>
+<b>Note:</b> तुम्हारी File कहीं नहीं जाती, सब कुछ तुम्हारे Browser में ही Convert होता है।
 </div>
 </div>
 
 <script>
-function updateLive(){
-  document.getElementById('liveTs').innerText = Math.floor(Date.now()/1000);
-}
-setInterval(updateLive,1000); updateLive();
+const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head><title>My Feeds</title><dateCreated>Mon, 01 Jan 2024</dateCreated></head>
+<body>
+<outline text="Tech News">
+<outline text="TechCrunch" title="TechCrunch" type="rss" xmlUrl="https://techcrunch.com/feed/" htmlUrl="https://techcrunch.com" />
+<outline text="The Verge" title="The Verge" type="rss" xmlUrl="https://www.theverge.com/rss/index.xml" htmlUrl="https://www.theverge.com" />
+</outline>
+<outline text="YouTube">
+<outline text="Fireship" type="rss" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA" htmlUrl="https://youtube.com/@Fireship" />
+<outline text="Traversy Media" type="rss" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UC29ju8bIPH5as8OGnQzwJyA" htmlUrl="https://youtube.com/@TraversyMedia" />
+</outline>
+</body>
+</opml>`;
 
-function tsToDate(){
-  let v = document.getElementById('tsInput').value.trim();
-  if(!v){alert('Timestamp डालो यार!');return;}
-  let unit = parseInt(document.getElementById('tsUnit').value);
-  let ms = unit===1000 ? v*1000 : v;
-  let d = new Date(parseInt(ms));
-  let el = document.getElementById('tsResult');
-  el.style.display='block';
-  el.innerHTML = `<b>Local:</b> ${d.toLocaleString('en-IN')}<br><b>UTC:</b> ${d.toUTCString()}<br><b>ISO:</b> ${d.toISOString()}<br><b>Relative:</b> ${d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`;
+function showTab(type, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pasteBox').style.display = type==='paste'?'block':'none';
+  document.getElementById('fileBox').style.display = type==='file'?'block':'none';
+  document.getElementById('sampleBox').style.display = type==='sample'?'block':'none';
+  if(type==='sample'){
+    document.getElementById('opmlInput').value = SAMPLE;
+  }
 }
-function dateToTs(){
-  let v = document.getElementById('dateInput').value;
-  if(!v){alert('Date चुनो!');return;}
-  let d = new Date(v);
-  let el = document.getElementById('dateResult');
-  el.style.display='block';
-  el.innerHTML = `<b>Seconds:</b> ${Math.floor(d.getTime()/1000)}<br><b>Milliseconds:</b> ${d.getTime()}<br><b>UTC:</b> ${d.toUTCString()}`;
+function loadFile(e){
+  let f = e.target.files[0];
+  if(!f) return;
+  document.getElementById('fileName').innerText = 'Selected: ' + f.name;
+  let r = new FileReader();
+  r.onload = function(){ document.getElementById('opmlInput').value = r.result; };
+  r.readAsText(f);
 }
-function useNow(){
-  let d = new Date();
-  let el = document.getElementById('nowResult');
-  el.style.display='block';
-  el.innerHTML = `<b>Now:</b> ${d.toLocaleString('en-IN')}<br><b>Timestamp (sec):</b> ${Math.floor(d.getTime()/1000)}<br><b>Timestamp (ms):</b> ${d.getTime()}`;
+function parseOutline(node, keepAttr, onlyFeeds){
+  let obj = {};
+  if(keepAttr){
+    for(let a of node.attributes){ obj[a.name] = a.value; }
+  } else {
+    if(node.getAttribute('text')) obj.text = node.getAttribute('text');
+    if(node.getAttribute('title')) obj.title = node.getAttribute('title');
+    if(node.getAttribute('xmlUrl')) obj.xmlUrl = node.getAttribute('xmlUrl');
+    if(node.getAttribute('htmlUrl')) obj.htmlUrl = node.getAttribute('htmlUrl');
+    if(node.getAttribute('type')) obj.type = node.getAttribute('type');
+  }
+  let children = [];
+  for(let c of node.children){
+    if(c.tagName.toLowerCase()==='outline'){
+      let child = parseOutline(c, keepAttr, onlyFeeds);
+      if(child) children.push(child);
+    }
+  }
+  if(children.length>0){
+    if(onlyFeeds && !obj.xmlUrl){
+      return { ...obj, children };
+    }
+    obj.children = children;
+  }
+  if(onlyFeeds && !obj.xmlUrl && children.length===0) return null;
+  if(onlyFeeds && !obj.xmlUrl && children.length>0){
+    // keep folder if it has feeds inside
+    return obj;
+  }
+  return obj;
+}
+function convertOPML(){
+  let text = document.getElementById('opmlInput').value.trim();
+  if(!text){ alert('पहले OPML डालो यार!'); return; }
+  try{
+    let parser = new DOMParser();
+    let xml = parser.parseFromString(text, 'text/xml');
+    if(xml.getElementsByTagName('parsererror').length>0) throw new Error('XML गलत है');
+    let opml = xml.getElementsByTagName('opml')[0] || xml.documentElement;
+    let head = {};
+    let headEl = opml.getElementsByTagName('head')[0];
+    if(headEl){
+      for(let c of headEl.children){ head[c.tagName] = c.textContent; }
+    }
+    let body = opml.getElementsByTagName('body')[0] || opml;
+    let keepAttr = document.getElementById('keepAttr').checked;
+    let onlyFeeds = document.getElementById('onlyFeeds').checked;
+    let outlines = [];
+    for(let c of body.children){
+      if(c.tagName.toLowerCase()==='outline'){
+        let o = parseOutline(c, keepAttr, onlyFeeds);
+        if(o) outlines.push(o);
+      }
+    }
+    let result = { version: opml.getAttribute('version') || '2.0', head: head, body: { outlines: outlines } };
+    // flat counts
+    let total=0, feeds=0, folders=0;
+    function count(arr){
+      arr.forEach(o=>{
+        total++;
+        if(o.xmlUrl) feeds++; else if(o.children) folders++;
+        if(o.children) count(o.children);
+      });
+    }
+    count(outlines);
+    let pretty = document.getElementById('pretty').checked;
+    let jsonStr = pretty ? JSON.stringify(result, null, 2) : JSON.stringify(result);
+    let out = document.getElementById('output');
+    out.style.display='block';
+    out.value = jsonStr;
+    let stats = document.getElementById('stats');
+    stats.style.display='flex';
+    document.getElementById('cTotal').innerText = total;
+    document.getElementById('cFeeds').innerText = feeds;
+    document.getElementById('cFolders').innerText = folders;
+    document.getElementById('cSize').innerText = (new Blob([jsonStr]).size/1024).toFixed(1)+' KB';
+    out.scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    alert('Error: OPML सही नहीं है। Check करो।\n'+e.message);
+  }
+}
+function copyJSON(){
+  let v = document.getElementById('output').value;
+  if(!v){ alert('पहले Convert करो!'); return; }
+  navigator.clipboard.writeText(v).then(()=>alert('Copy हो गया ✅'));
+}
+function downloadJSON(){
+  let v = document.getElementById('output').value;
+  if(!v){ alert('पहले Convert करो!'); return; }
+  let blob = new Blob([v], {type:'application/json'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'converted.json';
+  a.click();
+}
+function clearAll(){
+  document.getElementById('opmlInput').value='';
+  document.getElementById('output').value='';
+  document.getElementById('output').style.display='none';
+  document.getElementById('stats').style.display='none';
+  document.getElementById('fileName').innerText='';
 }
 </script>
 </body>
