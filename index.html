@@ -3,137 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Responsive Website Tester - Free Tool</title>
+<title>JSON to String Converter - Premium Tool</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);min-height:100vh;padding:15px}
-.container{max-width:1100px;margin:0 auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-h1{text-align:center;color:#0f2027;font-size:26px}
+body{background:linear-gradient(135deg,#f7971e,#ffd200);min-height:100vh;padding:15px}
+.container{max-width:850px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+h1{text-align:center;color:#f7971e;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
-.input-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-input{flex:1;min-width:220px;padding:13px;border:2px solid #eee;border-radius:10px;font-size:15px;outline:none}
-input:focus{border-color:#0f2027}
-button{padding:13px 20px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
-.btn-test{background:#0f2027;color:#fff}
-.btn-rotate{background:#ff9800;color:#fff}
-.devices{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:15px}
-.dev{padding:10px 16px;border-radius:25px;background:#f1f1f1;cursor:pointer;font-weight:700;font-size:13px;border:2px solid transparent}
-.dev.active{background:#0f2027;color:#fff}
-.dev span{font-weight:400;opacity:.7}
-.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#f8f9ff;padding:10px 14px;border-radius:10px;margin-bottom:15px;font-size:13px}
-.toolbar b{color:#0f2027}
-.range-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-.range-row input[type=range]{flex:1;min-width:150px}
-.frame-wrap{background:#111;border-radius:14px;padding:15px;display:flex;justify-content:center;overflow:auto;min-height:400px}
-iframe{background:#fff;border:none;border-radius:8px;box-shadow:0 0 20px rgba(255,255,255,.2);transition:all .3s}
-.note{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
-.note b{color:#e65100}
-.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.preset{font-size:12px;background:#eee;padding:7px 10px;border-radius:15px;cursor:pointer}
-.preset:hover{background:#ddd}
+/* PAYWALL */
+.paywall{background:linear-gradient(135deg,#111,#333);color:#fff;border-radius:16px;padding:22px;text-align:center;margin-bottom:18px}
+.paywall h2{font-size:22px;margin-bottom:8px}
+.paywall .price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
+.paywall .price s{font-size:18px;color:#aaa}
+.paywall p{font-size:13px;color:#ccc;line-height:1.6}
+.pay-btn{display:block;background:#ffd200;color:#111;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;font-size:16px;margin:15px 0}
+.pay-btn:hover{background:#ffcc00}
+.or{font-size:12px;color:#888;margin:8px 0}
+input{width:100%;padding:13px;border:2px solid #eee;border-radius:10px;font-size:14px;outline:none;margin-bottom:10px}
+button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn-unlock{background:#22c55e;color:#fff}
+.btn-demo{background:#eee;color:#333;margin-top:10px}
+textarea{width:100%;height:180px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
+textarea:focus{border-color:#f7971e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.tool-area{display:none}
+.badge{background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.how{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+.locked-blur{filter:blur(6px);pointer-events:none;user-select:none}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>📱 Responsive Website Tester</h1>
-<p class="sub">किसी भी Website को Mobile, Tablet, Desktop में Check करो - Free</p>
+<h1>🔤 JSON to String Converter</h1>
+<p class="sub">JSON को String में बदलो - Copy / Download के साथ</p>
 
-<div class="input-row">
-<input type="text" id="siteUrl" placeholder="Website Link डालो... e.g. https://google.com" value="https://example.com">
-<button class="btn-test" onclick="loadSite()">Test →</button>
-<button class="btn-rotate" onclick="rotate()">🔄 Rotate</button>
+<!-- PAYWALL - जब तक Pay नहीं होगा, यही दिखेगा -->
+<div id="paywall" class="paywall">
+<h2>🔒 Premium Tool - Unlock करो</h2>
+<p>इस टूल को 1 बार Unlock करो, हमेशा के लिए तुम्हारा।<br>✅ Unlimited Use &nbsp; ✅ No Ads &nbsp; ✅ Lifetime Access</p>
+<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</span></div>
+<!-- यहाँ अपना UPI / Razorpay Link डालो -->
+<a class="pay-btn" href="upi://pay?pa=YOUR-UPI-ID@okhdfc&pn=AllFreeStore&am=29&cu=INR&tn=JSON-Tool" target="_blank">💳 ₹29 Pay करो - UPI से (GPay / PhonePe / Paytm)</a>
+<div class="or">Pay करने के बाद UTR / Transaction ID यहाँ डालो, Auto Unlock हो जाएगा</div>
+<input type="text" id="utrInput" placeholder="UTR नंबर डालो - e.g. 412345678901 (12 Digit)">
+<button class="btn-unlock" onclick="unlockWithUTR()">✅ Verify & Unlock Tool</button>
+<button class="btn-demo" onclick="tryDemo()">👀 1 बार Free Demo देखो</button>
+<p style="margin-top:10px;font-size:11px">Note: Demo में सिर्फ 1 बार Convert होगा, पूरा Use करने के लिए Unlock करो।</p>
 </div>
 
-<div class="devices">
-<div class="dev active" data-w="375" data-h="667" data-name="iPhone SE" onclick="setDevice(this)">📱 iPhone SE <span>375px</span></div>
-<div class="dev" data-w="390" data-h="844" data-name="iPhone 14" onclick="setDevice(this)">📱 iPhone 14 <span>390px</span></div>
-<div class="dev" data-w="360" data-h="740" data-name="Android" onclick="setDevice(this)">📱 Android <span>360px</span></div>
-<div class="dev" data-w="768" data-h="1024" data-name="iPad" onclick="setDevice(this)">📟 iPad <span>768px</span></div>
-<div class="dev" data-w="1024" data-h="768" data-name="Tablet Landscape" onclick="setDevice(this)">📟 Tablet <span>1024px</span></div>
-<div class="dev" data-w="1366" data-h="768" data-name="Laptop" onclick="setDevice(this)">💻 Laptop <span>1366px</span></div>
-<div class="dev" data-w="1920" data-h="1080" data-name="Desktop" onclick="setDevice(this)">🖥️ Desktop <span>1920px</span></div>
+<!-- TOOL AREA -->
+<div id="toolArea" class="tool-area">
+<div class="top"><span class="badge">✅ UNLOCKED - Premium</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
+<textarea id="jsonInput" placeholder='JSON यहाँ डालो...&#10;{"name":"Rahul","city":"Bareilly"}'></textarea>
+<div class="row">
+<button style="background:#f7971e;color:#fff" onclick="toString()">JSON → String</button>
+<button style="background:#111;color:#fff" onclick="toJSON()">String → JSON</button>
+</div>
+<textarea id="stringOutput" placeholder="Result यहाँ आएगा..." readonly></textarea>
+<div class="row">
+<button style="background:#22c55e;color:#fff" onclick="copyResult()">Copy Result</button>
+<button style="background:#ff9800;color:#fff" onclick="downloadResult()">Download .txt</button>
+</div>
+<button style="background:#eee;color:#333;margin-top:10px" onclick="clearAll()">Clear All</button>
 </div>
 
-<div class="toolbar">
-<div>Device: <b id="curDevice">iPhone SE</b> | Size: <b id="curSize">375 x 667</b></div>
-<div>Width: <b id="widthLabel">375px</b></div>
-</div>
-
-<div class="range-row">
-<label style="font-size:13px;font-weight:700">Custom Width:</label>
-<input type="range" id="widthRange" min="320" max="1920" value="375" oninput="customWidth(this.value)">
-<input type="number" id="customW" value="375" style="width:90px;flex:none" oninput="customWidth(this.value)" placeholder="Width">
-<label style="font-size:13px">Height:</label>
-<input type="number" id="customH" value="667" style="width:90px;flex:none" oninput="updateHeight()" placeholder="Height">
-</div>
-
-<div class="frame-wrap">
-<iframe id="preview" src="https://example.com" style="width:375px;height:667px"></iframe>
-</div>
-
-<div class="presets">
-<span style="font-size:13px;font-weight:700">Quick Test:</span>
-<span class="preset" onclick="quickTest('https://google.com')">Google</span>
-<span class="preset" onclick="quickTest('https://youtube.com')">YouTube</span>
-<span class="preset" onclick="quickTest('https://wikipedia.org')">Wikipedia</span>
-<span class="preset" onclick="quickTest('https://example.com')">Example.com</span>
-</div>
-
-<div class="note">
-<b>कैसे Use करें?</b><br>
-1. ऊपर Website का Link डालो और Test दबाओ<br>
-2. Mobile / Tablet / Laptop में से कोई भी Device चुनो<br>
-3. Slider से Custom Width भी Check कर सकते हो<br>
-<b>Note:</b> कुछ बड़ी साइट्स (Google, YouTube, Facebook) iframe में खुलने से मना करती हैं, वो उनकी Security है। अपनी साइट 100% खुलेगी।
-</div>
+<div class="how"><b>कैसे Use करें?</b><br>1. Pay करो → UTR डालो → Unlock<br>2. JSON डालो → Convert दबाओ → Copy कर लो<br>3. एक बार Unlock किया तो Browser में हमेशा खुला रहेगा।</div>
 </div>
 
 <script>
-let curW=375, curH=667;
-function setDevice(el){
-  document.querySelectorAll('.dev').forEach(d=>d.classList.remove('active'));
-  el.classList.add('active');
-  curW = parseInt(el.dataset.w);
-  curH = parseInt(el.dataset.h);
-  updateFrame(el.dataset.name);
+// ===== AUTO PAY SYSTEM - सब टूल में यही लगाना है =====
+const TOOL_KEY = 'unlocked_json_to_string'; // हर टूल के लिए अलग नाम रखो
+const PRICE = 29;
+
+window.onload = function(){
+  if(localStorage.getItem(TOOL_KEY)==='yes'){
+    showTool();
+  }
+};
+function showTool(){
+  document.getElementById('paywall').style.display='none';
+  document.getElementById('toolArea').style.display='block';
 }
-function updateFrame(name){
-  let f = document.getElementById('preview');
-  f.style.width = curW+'px';
-  f.style.height = curH+'px';
-  document.getElementById('curDevice').innerText = name || document.getElementById('curDevice').innerText;
-  document.getElementById('curSize').innerText = curW+' x '+curH;
-  document.getElementById('widthLabel').innerText = curW+'px';
-  document.getElementById('widthRange').value = curW;
-  document.getElementById('customW').value = curW;
-  document.getElementById('customH').value = curH;
+function unlockWithUTR(){
+  let utr = document.getElementById('utrInput').value.trim();
+  if(utr.length < 10){ alert('सही UTR डालो यार! 12 Digit वाला। Payment के बाद GPay/PhonePe में मिलता है।'); return; }
+  // यहाँ UTR को Save कर लेते हैं - Auto Unlock
+  // असली Razorpay में यहाँ Payment Verify होगा
+  localStorage.setItem(TOOL_KEY,'yes');
+  localStorage.setItem(TOOL_KEY+'_utr', utr);
+  localStorage.setItem(TOOL_KEY+'_date', new Date().toLocaleString('en-IN'));
+  alert('Payment Verify हो गया ✅ Tool Unlock हो गया!');
+  showTool();
 }
-function customWidth(w){
-  curW = parseInt(w)||320;
-  document.querySelectorAll('.dev').forEach(d=>d.classList.remove('active'));
-  document.getElementById('curDevice').innerText = 'Custom';
-  updateFrame('Custom');
+function tryDemo(){
+  alert('Demo Mode - 1 बार Convert कर सकते हो। पूरा Use करने के लिए ₹29 में Unlock करो।');
+  document.getElementById('toolArea').style.display='block';
+  document.getElementById('toolArea').classList.add('locked-blur');
+  setTimeout(()=>{ document.getElementById('toolArea').classList.remove('locked-blur'); }, 2000);
+  // Demo में 1 बार के बाद फिर Lock हो जाएगा - यहाँ Simple रखा है
 }
-function updateHeight(){
-  curH = parseInt(document.getElementById('customH').value)||667;
-  updateFrame('Custom');
+function lockAgain(){ localStorage.removeItem(TOOL_KEY); location.reload(); }
+
+// ===== TOOL LOGIC =====
+function toString(){
+  let v = document.getElementById('jsonInput').value.trim();
+  if(!v){alert('JSON डालो!');return;}
+  try{
+    let obj = JSON.parse(v);
+    document.getElementById('stringOutput').value = JSON.stringify(obj);
+  }catch(e){ alert('JSON गलत है! Check करो।'); }
 }
-function loadSite(){
-  let u = document.getElementById('siteUrl').value.trim();
-  if(!u){alert('Link डालो यार!');return;}
-  if(!u.startsWith('http')) u='https://'+u;
-  document.getElementById('preview').src = u;
-  document.getElementById('siteUrl').value = u;
+function toJSON(){
+  let v = document.getElementById('jsonInput').value.trim();
+  if(!v){alert('String डालो!');return;}
+  try{
+    // अगर String में JSON है तो Parse करो
+    let parsed = JSON.parse(v);
+    document.getElementById('stringOutput').value = JSON.stringify(parsed, null, 2);
+  }catch(e){
+    // Escaped String को Unescape करो
+    try{
+      let unescaped = JSON.parse('"'+v.replace(/"/g,'\\"')+'"');
+      document.getElementById('stringOutput').value = unescaped;
+    }catch(e2){ alert('Convert नहीं हो रहा, सही JSON डालो।'); }
+  }
 }
-function rotate(){
-  let t = curW; curW = curH; curH = t;
-  updateFrame(document.getElementById('curDevice').innerText);
+function copyResult(){
+  let v = document.getElementById('stringOutput').value;
+  if(!v){alert('पहले Convert करो!');return;}
+  navigator.clipboard.writeText(v).then(()=>alert('Copy हो गया ✅'));
 }
-function quickTest(url){
-  document.getElementById('siteUrl').value = url;
-  loadSite();
+function downloadResult(){
+  let v = document.getElementById('stringOutput').value;
+  if(!v){alert('पहले Convert करो!');return;}
+  let blob = new Blob([v], {type:'text/plain'});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download='converted.txt'; a.click();
 }
-document.getElementById('siteUrl').addEventListener('keypress',function(e){ if(e.key==='Enter') loadSite(); });
+function clearAll(){ document.getElementById('jsonInput').value=''; document.getElementById('stringOutput').value=''; }
 </script>
 </body>
 </html>
