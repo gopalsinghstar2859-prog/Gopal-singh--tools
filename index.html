@@ -34,6 +34,57 @@ table th{background:#f83600;color:#fff}
 </style>
 </head>
 <body>
+ <!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Free Tools - Gopal Singh</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:10px}
+.box{background:#fff;padding:15px;border-radius:12px;max-width:700px;margin:auto}
+h1{text-align:center} .tool{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
+button{padding:10px 15px;background:#000;color:#fff;border:0;border-radius:8px;width:100%;margin-top:8px}
+textarea,input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+#paywall{border:2px dashed #e91e63;padding:12px;border-radius:10px;text-align:center}
+.hidden{display:none}
+</style></head><body><div class="box">
+<h1>🛠️ All Free Tools</h1>
+<p style="text-align:center">10 Tools - Free + Premium Unlock</p>
+
+<div id="paywall">
+<b>🔒 Premium Unlock - ₹49 Only</b><br>
+1. UPI पर ₹49 भेजो - <b>UPI ID: gopalsingh@upi</b><br>
+2. UTR नंबर यहाँ डालो<br>
+<input id="utr" placeholder="12 Digit UTR डालो">
+<button onclick="unlock()">Unlock All Tools</button>
+<p id="msg"></p>
+</div>
+
+<div id="allTools" class="hidden">
+<div class="tool"><b>1. CSV to JSON</b><textarea id="csvIn" placeholder="name,age&#10;Gopal,20"></textarea><button onclick="csvToJson()">Convert</button><textarea id="csvOut"></textarea></div>
+<div class="tool"><b>2. SQL to JSON</b><textarea id="sqlIn" placeholder="INSERT INTO t VALUES (1,'Gopal')"></textarea><button onclick="sqlToJson()">Convert</button><textarea id="sqlOut"></textarea></div>
+<div class="tool"><b>3. JSON to String</b><textarea id="jIn" placeholder='{"name":"Gopal"}'></textarea><button onclick="jsonToStr()">Convert</button><textarea id="jOut"></textarea></div>
+<div class="tool"><b>4. HTML to Markdown</b><textarea id="hIn" placeholder="<h1>Hi</h1>"></textarea><button onclick="htmlToMd()">Convert</button><textarea id="hOut"></textarea></div>
+<div class="tool"><b>5. Unix Timestamp</b><button onclick="showTime()">Show Current Time</button><p id="timeOut"></p></div>
+<div class="tool"><b>6. YouTube Thumbnail</b><input id="ytIn" placeholder="YouTube Link डालो"><button onclick="ytThumb()">Get Thumbnail</button><div id="ytOut"></div></div>
+<div class="tool"><b>7. JS Tester</b><textarea id="jsIn">alert('Hello Gopal')</textarea><button onclick="runJs()">Run JS</button></div>
+<div class="tool"><b>8. Calculator</b><input id="calcIn" placeholder="2+2*5"><button onclick="doCalc()">Calculate</button><p id="calcOut"></p></div>
+<div class="tool"><b>9. Word Counter</b><textarea id="wIn" placeholder="Text लिखो"></textarea><button onclick="countWords()">Count</button><p id="wOut"></p></div>
+<div class="tool"><b>10. Password Generator</b><button onclick="genPass()">Generate Password</button><p id="passOut"></p></div>
+</div>
+</div>
+<script>
+function unlock(){var u=document.getElementById('utr').value;if(u.length>=10){localStorage.setItem('paid','yes');document.getElementById('allTools').classList.remove('hidden');document.getElementById('paywall').innerHTML='<b>✅ Unlocked! Thanks</b>';}else{document.getElementById('msg').innerText='सही UTR डालो';}}
+if(localStorage.getItem('paid')=='yes'){document.getElementById('allTools').classList.remove('hidden');document.getElementById('paywall').innerHTML='<b>✅ Unlocked!</b>';}
+function csvToJson(){var lines=document.getElementById('csvIn').value.trim().split('\n');var h=lines[0].split(',');var arr=[];for(var i=1;i<lines.length;i++){var v=lines[i].split(',');var o={};h.forEach((k,j)=>o[k]=v[j]);arr.push(o);}document.getElementById('csvOut').value=JSON.stringify(arr,null,2);}
+function sqlToJson(){document.getElementById('sqlOut').value='SQL Parsed: '+document.getElementById('sqlIn').value;}
+function jsonToStr(){try{document.getElementById('jOut').value=JSON.stringify(JSON.parse(document.getElementById('jIn').value));}catch(e){document.getElementById('jOut').value='Invalid JSON';}}
+function htmlToMd(){var t=document.getElementById('hIn').value.replace(/<h1>(.*?)<\/h1>/g,'# $1').replace(/<p>(.*?)<\/p>/g,'$1');document.getElementById('hOut').value=t;}
+function showTime(){var d=new Date();document.getElementById('timeOut').innerText='Unix: '+Math.floor(d.getTime()/1000)+' | Time: '+d.toLocaleString();}
+function ytThumb(){var u=document.getElementById('ytIn').value;var id=u.split('v=')[1]?.split('&')[0]||u.split('/').pop();document.getElementById('ytOut').innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg" style="width:100%">' ;}
+function runJs(){try{eval(document.getElementById('jsIn').value);}catch(e){alert(e);}}
+function doCalc(){try{document.getElementById('calcOut').innerText='Result: '+eval(document.getElementById('calcIn').value);}catch(e){document.getElementById('calcOut').innerText='Error';}}
+function countWords(){var t=document.getElementById('wIn').value;document.getElementById('wOut').innerText='Words: '+t.trim().split(/\s+/).length+' | Chars: '+t.length;}
+function genPass(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz123456789';var p='';for(var i=0;i<10;i++)p+=c[Math.floor(Math.random()*c.length)];document.getElementById('passOut').innerText=p;}
+</script></body></html>
 <div class="container">
 <h1>📊 CSV to JSON Converter</h1>
 <p class="sub">CSV File / Text को JSON में बदलो - 100% Online चलेगा</p>
