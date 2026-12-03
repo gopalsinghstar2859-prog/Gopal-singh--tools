@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTML to JSON Converter - Premium Tool</title>
+<title>HTML to Markdown Converter - Premium Tool</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#8e2de2,#4a00e0);min-height:100vh;padding:15px}
-.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-h1{text-align:center;color:#8e2de2;font-size:26px}
+body{background:linear-gradient(135deg,#00b09b,#96c93d);min-height:100vh;padding:15px}
+.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+h1{text-align:center;color:#00b09b;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
 .paywall{background:linear-gradient(135deg,#111,#333);color:#fff;border-radius:16px;padding:22px;text-align:center;margin-bottom:18px}
 .paywall .price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
@@ -18,28 +18,28 @@ input{width:100%;padding:13px;border:2px solid #eee;border-radius:10px;font-size
 button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
 .btn-unlock{width:100%;background:#22c55e;color:#fff}
 .btn-demo{width:100%;background:#eee;color:#333;margin-top:10px}
-textarea{width:100%;height:200px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
-textarea:focus{border-color:#8e2de2}
+textarea{width:100%;height:210px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
+textarea:focus{border-color:#00b09b}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 .tool-area{display:none}
 .badge{background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .opt{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:13px}
-.opt label{display:flex;gap:5px;align-items:center}
 .how{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+.preview{background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;margin-top:10px;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>🔄 HTML to JSON Converter</h1>
-<p class="sub">HTML को JSON में बदलो - Developer Tool</p>
+<h1>📝 HTML to Markdown Converter</h1>
+<p class="sub">HTML को Markdown में बदलो - Blog / README के लिए</p>
 
 <div id="paywall" class="paywall">
 <h2>🔒 Premium Tool - Unlock करो</h2>
 <p>1 बार Unlock करो, हमेशा के लिए तुम्हारा। ✅ Unlimited Use ✅ Lifetime</p>
 <div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</span></div>
-<a class="pay-btn" href="upi://pay?pa=YOUR-UPI-ID@okhdfc&pn=AllFreeStore&am=29&cu=INR&tn=HTML-to-JSON" target="_blank">💳 ₹29 Pay करो - UPI से</a>
+<a class="pay-btn" href="upi://pay?pa=YOUR-UPI-ID@okhdfc&pn=AllFreeStore&am=29&cu=INR&tn=HTML-to-Markdown" target="_blank">💳 ₹29 Pay करो - UPI से</a>
 <div style="font-size:12px;color:#888;margin:8px 0">Pay के बाद UTR डालो, Auto Unlock हो जाएगा</div>
 <input type="text" id="utrInput" placeholder="UTR नंबर डालो - e.g. 412345678901">
 <button class="btn-unlock" onclick="unlockWithUTR()">✅ Verify & Unlock</button>
@@ -48,30 +48,30 @@ textarea:focus{border-color:#8e2de2}
 
 <div id="toolArea" class="tool-area">
 <div class="top"><span class="badge">✅ UNLOCKED</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
-<textarea id="htmlInput" placeholder='HTML यहाँ डालो...&#10;<div class="card"><h1>Hello</h1><p>Bareilly</p></div>'></textarea>
+<textarea id="htmlInput" placeholder='HTML यहाँ डालो...&#10;<h1>Hello</h1><p>Ye <b>Bold</b> hai</p><ul><li>Point 1</li><li>Point 2</li></ul>'></textarea>
 <div class="opt">
-<label><input type="checkbox" id="pretty" checked> Pretty JSON</label>
-<label><input type="checkbox" id="withAttr" checked> Attributes + Class रखो</label>
-<label><input type="checkbox" id="withText" checked> Text रखो</label>
+<label><input type="checkbox" id="keepLinks" checked> Links रखो</label>
+<label><input type="checkbox" id="keepImages" checked> Images रखो</label>
 </div>
 <div class="row">
-<button style="background:#8e2de2;color:#fff" onclick="convert()">HTML → JSON</button>
-<button style="background:#111;color:#fff" onclick="copyResult()">Copy JSON</button>
-<button style="background:#ff9800;color:#fff" onclick="downloadResult()">Download .json</button>
+<button style="background:#00b09b;color:#fff" onclick="convert()">HTML → Markdown</button>
+<button style="background:#111;color:#fff" onclick="copyResult()">Copy Markdown</button>
+<button style="background:#ff9800;color:#fff" onclick="downloadResult()">Download .md</button>
 </div>
-<textarea id="jsonOutput" placeholder="JSON यहाँ आएगा..." readonly></textarea>
+<textarea id="mdOutput" placeholder="Markdown यहाँ आएगा..." readonly></textarea>
 <div class="row">
 <button style="background:#eee;color:#333" onclick="loadSample()">Sample Load करो</button>
 <button style="background:#eee;color:#333" onclick="clearAll()">Clear All</button>
-<button style="background:#eee;color:#333" onclick="copySample()">Copy Sample HTML</button>
+<button style="background:#eee;color:#333" onclick="showPreview()">Preview देखो</button>
 </div>
+<div id="previewBox" class="preview" style="display:none"></div>
 </div>
 
-<div class="how"><b>कैसे Use करें?</b><br>1. Pay → UTR → Unlock<br>2. HTML Paste करो → Convert दबाओ<br>3. Copy / Download कर लो - हो गया</div>
+<div class="how"><b>कैसे Use करें?</b><br>1. Pay → UTR → Unlock<br>2. HTML Paste करो → Convert दबाओ<br>3. Copy / Download .md कर लो</div>
 </div>
 
 <script>
-const TOOL_KEY = 'unlocked_html_to_json';
+const TOOL_KEY = 'unlocked_html_to_markdown';
 window.onload = function(){ if(localStorage.getItem(TOOL_KEY)==='yes'){ showTool(); } };
 function showTool(){ document.getElementById('paywall').style.display='none'; document.getElementById('toolArea').style.display='block'; }
 function unlockWithUTR(){
@@ -85,53 +85,79 @@ function unlockWithUTR(){
 function tryDemo(){ alert('Demo Mode - 1 बार Convert कर सकते हो। पूरा Use करने के लिए ₹29 में Unlock करो।'); document.getElementById('toolArea').style.display='block'; }
 function lockAgain(){ localStorage.removeItem(TOOL_KEY); location.reload(); }
 
-function nodeToJson(node, opts){
-  if(node.nodeType===3){
-    let t = node.textContent.trim();
-    if(!t) return null;
-    return opts.withText ? { type:'text', text:t } : null;
-  }
-  if(node.nodeType!==1) return null;
-  let obj = { tag: node.tagName.toLowerCase() };
-  if(opts.withAttr && node.attributes.length>0){
-    obj.attributes = {};
-    for(let a of node.attributes){ obj.attributes[a.name]=a.value; }
-  }
-  let children=[];
-  for(let c of node.childNodes){
-    let j = nodeToJson(c, opts);
-    if(j) children.push(j);
-  }
-  if(children.length>0) obj.children = children;
-  return obj;
-}
 function convert(){
   let html = document.getElementById('htmlInput').value.trim();
   if(!html){ alert('HTML डालो यार!'); return; }
-  try{
-    let div = document.createElement('div');
-    div.innerHTML = html;
-    let opts = { withAttr: document.getElementById('withAttr').checked, withText: document.getElementById('withText').checked };
-    let result = [];
-    for(let c of div.childNodes){ let j = nodeToJson(c, opts); if(j) result.push(j); }
-    let pretty = document.getElementById('pretty').checked;
-    document.getElementById('jsonOutput').value = pretty ? JSON.stringify(result, null, 2) : JSON.stringify(result);
-  }catch(e){ alert('Error: '+e.message); }
+  let div = document.createElement('div');
+  div.innerHTML = html;
+  let md = '';
+  function walk(node){
+    for(let n of node.childNodes){
+      if(n.nodeType===3){ md += n.textContent; continue; }
+      if(n.nodeType!==1) continue;
+      let tag = n.tagName.toLowerCase();
+      let inner = '';
+      // inner text ke liye recursive simple
+      let temp = '';
+      let oldMd = md; md='';
+      walk(n);
+      inner = md; md = oldMd;
+      if(tag==='h1') md += '\n# '+inner.trim()+'\n\n';
+      else if(tag==='h2') md += '\n## '+inner.trim()+'\n\n';
+      else if(tag==='h3') md += '\n### '+inner.trim()+'\n\n';
+      else if(tag==='h4') md += '\n#### '+inner.trim()+'\n\n';
+      else if(tag==='p') md += inner.trim()+'\n\n';
+      else if(tag==='br') md += '\n';
+      else if(tag==='b' || tag==='strong') md += '**'+inner.trim()+'**';
+      else if(tag==='i' || tag==='em') md += '*'+inner.trim()+'*';
+      else if(tag==='code') md += '`'+inner.trim()+'`';
+      else if(tag==='pre') md += '\n```\n'+n.textContent.trim()+'\n```\n\n';
+      else if(tag==='a'){
+        if(document.getElementById('keepLinks').checked) md += '['+inner.trim()+']('+n.getAttribute('href')+')';
+        else md += inner;
+      }
+      else if(tag==='img'){
+        if(document.getElementById('keepImages').checked) md += '!['+(n.getAttribute('alt')||'')+']('+n.getAttribute('src')+')\n\n';
+      }
+      else if(tag==='ul' || tag==='ol'){
+        let items = n.querySelectorAll(':scope > li');
+        items.forEach((li,i)=>{
+          let txt = li.textContent.trim();
+          if(tag==='ul') md += '- '+txt+'\n';
+          else md += (i+1)+'. '+txt+'\n';
+        });
+        md += '\n';
+      }
+      else if(tag==='li'){ /* handled in ul */ }
+      else if(tag==='blockquote') md += '> '+inner.trim()+'\n\n';
+      else if(tag==='hr') md += '\n---\n\n';
+      else md += inner;
+    }
+  }
+  walk(div);
+  // clean extra lines
+  md = md.replace(/\n{3,}/g,'\n\n').trim();
+  document.getElementById('mdOutput').value = md;
+  document.getElementById('previewBox').style.display='none';
 }
 function copyResult(){
-  let v=document.getElementById('jsonOutput').value;
+  let v=document.getElementById('mdOutput').value;
   if(!v){alert('पहले Convert करो!');return;}
   navigator.clipboard.writeText(v).then(()=>alert('Copy हो गया ✅'));
 }
 function downloadResult(){
-  let v=document.getElementById('jsonOutput').value;
+  let v=document.getElementById('mdOutput').value;
   if(!v){alert('पहले Convert करो!');return;}
-  let blob=new Blob([v],{type:'application/json'});
-  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='html-to-json.json'; a.click();
+  let blob=new Blob([v],{type:'text/markdown'});
+  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='converted.md'; a.click();
 }
-function loadSample(){ document.getElementById('htmlInput').value = '<div class="card">\n  <h1>Hello Bareilly</h1>\n  <p>Ye mera Tool hai</p>\n  <button>Click Me</button>\n</div>'; }
-function copySample(){ loadSample(); document.getElementById('htmlInput').select(); document.execCommand('copy'); alert('Sample Copy हो गया'); }
-function clearAll(){ document.getElementById('htmlInput').value=''; document.getElementById('jsonOutput').value=''; }
+function loadSample(){ document.getElementById('htmlInput').value = '<h1>Hello Bareilly</h1>\n<p>Ye <b>Bold</b> aur <i>Italic</i> hai</p>\n<ul><li>Point 1</li><li>Point 2</li></ul>\n<p>Visit <a href="https://google.com">Google</a></p>'; }
+function clearAll(){ document.getElementById('htmlInput').value=''; document.getElementById('mdOutput').value=''; document.getElementById('previewBox').style.display='none'; }
+function showPreview(){
+  let v=document.getElementById('mdOutput').value;
+  if(!v){alert('पहले Convert करो!');return;}
+  let p=document.getElementById('previewBox'); p.style.display='block'; p.innerText=v;
+}
 </script>
 </body>
 </html>
