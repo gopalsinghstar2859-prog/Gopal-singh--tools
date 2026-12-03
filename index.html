@@ -124,3 +124,16 @@ function loadSite(){
   if(!u.startsWith('http')) u='https://'+u;
   document.getElementById('preview').src = u;
   document.getElementById('siteUrl').value = u;
+}
+function rotate(){
+  let t = curW; curW = curH; curH = t;
+  updateFrame(document.getElementById('curDevice').innerText);
+}
+function quickTest(url){
+  document.getElementById('siteUrl').value = url;
+  loadSite();
+}
+document.getElementById('siteUrl').addEventListener('keypress',function(e){ if(e.key==='Enter') loadSite(); });
+</script>
+</body>
+</html>
