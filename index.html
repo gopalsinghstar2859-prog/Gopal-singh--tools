@@ -3,74 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube Thumbnail Downloader - Free Tool</title>
+<title>Unix Timestamp Converter - Free Tool</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#ff0000,#ff6a00,#ffcc00);min-height:100vh;padding:15px}
-.container{max-width:800px;margin:0 auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-h1{text-align:center;color:#ff0000;font-size:26px;margin-bottom:5px}
-p.sub{text-align:center;color:#666;margin-bottom:20px;font-size:14px}
-.input-box{display:flex;gap:10px;flex-wrap:wrap}
-input{flex:1;min-width:220px;padding:14px;border:2px solid #eee;border-radius:12px;font-size:15px;outline:none}
-input:focus{border-color:#ff0000}
-button{background:#ff0000;color:#fff;border:none;padding:14px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:15px}
-button:hover{background:#cc0000}
-#result{display:none;margin-top:20px}
-#mainThumb{width:100%;border-radius:14px;border:3px solid #f1f1f1}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-@media(max-width:500px){.grid{grid-template-columns:1fr}}
-.card{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fafafa}
-.card img{width:100%;display:block}
-.card-body{padding:10px;display:flex;justify-content:space-between;align-items:center}
-.card-body span{font-weight:700;font-size:13px}
-.card-body a{background:#111;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:13px}
-.how{background:#fff8e1;padding:15px;border-radius:12px;margin-top:20px;font-size:14px;line-height:1.7}
-.how b{color:#ff0000}
+body{background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;padding:15px}
+.container{max-width:750px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{text-align:center;color:#667eea;font-size:26px}
+p.sub{text-align:center;color:#666;margin:8px 0 20px;font-size:14px}
+.live{background:#111;color:#00ff88;text-align:center;padding:16px;border-radius:14px;font-size:20px;font-weight:700;margin-bottom:20px}
+.live small{display:block;color:#aaa;font-size:12px;margin-top:4px}
+.box{background:#f8f9ff;border:2px solid #eef0ff;border-radius:14px;padding:16px;margin-bottom:15px}
+.box h3{color:#333;font-size:16px;margin-bottom:12px}
+input,select{width:100%;padding:13px;border:2px solid #e5e5e5;border-radius:10px;font-size:15px;outline:none;margin-bottom:10px}
+input:focus{border-color:#667eea}
+button{width:100%;background:#667eea;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
+button:hover{background:#5a67d8}
+.result{background:#e8ffe8;border:1px dashed #4caf50;padding:12px;border-radius:10px;margin-top:10px;font-size:14px;line-height:1.8;word-break:break-all}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.row{grid-template-columns:1fr}}
+.how{background:#fff8e1;padding:14px;border-radius:12px;margin-top:10px;font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>▶️ YouTube Thumbnail Downloader</h1>
-<p class="sub">Link डालो, HD Thumbnail डाउनलोड करो - 100% Free</p>
-<div class="input-box">
-<input type="text" id="ytUrl" placeholder="YouTube Video Link यहाँ डालें... e.g. https://youtu.be/xxxx">
-<button onclick="getThumb()">Get Thumbnail</button>
+<h1>⏰ Unix Timestamp Converter</h1>
+<p class="sub">Timestamp ↔ Date - दोनों तरफ Convert करो, Free</p>
+
+<div class="live">
+<span id="liveTs">--</span>
+<small>CURRENT UNIX TIMESTAMP - LIVE</small>
 </div>
-<div id="result">
-<img id="mainThumb" src="" alt="Thumbnail">
-<div class="grid" id="thumbGrid"></div>
+
+<div class="row">
+<div class="box">
+<h3>1. Timestamp → Date</h3>
+<input type="number" id="tsInput" placeholder="e.g. 1700000000">
+<select id="tsUnit">
+<option value="1000">Seconds (10 digit)</option>
+<option value="1">Milliseconds (13 digit)</option>
+</select>
+<button onclick="tsToDate()">Convert To Date</button>
+<div id="tsResult" class="result" style="display:none"></div>
 </div>
+
+<div class="box">
+<h3>2. Date → Timestamp</h3>
+<input type="datetime-local" id="dateInput">
+<button onclick="dateToTs()">Convert To Timestamp</button>
+<div id="dateResult" class="result" style="display:none"></div>
+</div>
+</div>
+
+<div class="box">
+<h3>3. अभी का Time</h3>
+<button onclick="useNow()">Use Current Time</button>
+<div id="nowResult" class="result" style="display:none"></div>
+</div>
+
 <div class="how">
-<b>कैसे Use करें?</b><br>
-1. YouTube से Video का Link Copy करो<br>
-2. ऊपर Box में Paste करो और Get दबाओ<br>
-3. HD, SD, HQ में से कोई भी Download कर लो
+<b>क्या है Unix Timestamp?</b><br>
+1 Jan 1970 से अब तक के Total Seconds को Unix Timestamp बोलते हैं। Developer और Website इसी से Time Save करते हैं।
 </div>
 </div>
+
 <script>
-function getVideoId(url){
-  let m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
-  return m ? m[1] : null;
+function updateLive(){
+  document.getElementById('liveTs').innerText = Math.floor(Date.now()/1000);
 }
-function getThumb(){
-  let url = document.getElementById('ytUrl').value.trim();
-  let id = getVideoId(url);
-  if(!id){ alert('सही YouTube Link डालो यार!'); return; }
-  let sizes = [
-    {name:'Full HD (1280x720)', file:'maxresdefault.jpg'},
-    {name:'SD (640x480)', file:'sddefault.jpg'},
-    {name:'HQ (480x360)', file:'hqdefault.jpg'},
-    {name:'MQ (320x180)', file:'mqdefault.jpg'}
-  ];
-  document.getElementById('mainThumb').src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  document.getElementById('result').style.display='block';
-  let html='';
-  sizes.forEach(s=>{
-    let imgUrl=`https://i.ytimg.com/vi/${id}/${s.file}`;
-    html+=`<div class="card"><img src="${imgUrl}" onerror="this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'"><div class="card-body"><span>${s.name}</span><a href="${imgUrl}" download target="_blank">Download</a></div></div>`;
-  });
-  document.getElementById('thumbGrid').innerHTML=html;
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+setInterval(updateLive,1000); updateLive();
+
+function tsToDate(){
+  let v = document.getElementById('tsInput').value.trim();
+  if(!v){alert('Timestamp डालो यार!');return;}
+  let unit = parseInt(document.getElementById('tsUnit').value);
+  let ms = unit===1000 ? v*1000 : v;
+  let d = new Date(parseInt(ms));
+  let el = document.getElementById('tsResult');
+  el.style.display='block';
+  el.innerHTML = `<b>Local:</b> ${d.toLocaleString('en-IN')}<br><b>UTC:</b> ${d.toUTCString()}<br><b>ISO:</b> ${d.toISOString()}<br><b>Relative:</b> ${d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`;
+}
+function dateToTs(){
+  let v = document.getElementById('dateInput').value;
+  if(!v){alert('Date चुनो!');return;}
+  let d = new Date(v);
+  let el = document.getElementById('dateResult');
+  el.style.display='block';
+  el.innerHTML = `<b>Seconds:</b> ${Math.floor(d.getTime()/1000)}<br><b>Milliseconds:</b> ${d.getTime()}<br><b>UTC:</b> ${d.toUTCString()}`;
+}
+function useNow(){
+  let d = new Date();
+  let el = document.getElementById('nowResult');
+  el.style.display='block';
+  el.innerHTML = `<b>Now:</b> ${d.toLocaleString('en-IN')}<br><b>Timestamp (sec):</b> ${Math.floor(d.getTime()/1000)}<br><b>Timestamp (ms):</b> ${d.getTime()}`;
 }
 </script>
 </body>
