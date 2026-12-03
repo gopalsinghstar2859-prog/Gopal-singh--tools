@@ -41,4 +41,142 @@ table th{background:#f83600;color:#fff}
 <div id="paywall" class="paywall">
 <h2>🔒 Premium Tool</h2>
 <p>1 बार Pay करो, Lifetime Unlock। कोई Screenshot / UTR नहीं।</p>
-<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</
+<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</span></div>
+<button class="pay-btn" onclick="payNow()">💳 ₹29 Pay करो - Auto Unlock होगा</button>
+<p class="small">✅ GPay / PhonePe / Paytm / Card / UPI<br>✅ Pay होते ही Tool अपने आप खुल जाएगा</p>
+</div>
+
+<div id="toolArea" class="tool-area">
+<div class="top"><span class="badge">✅ UNLOCKED</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
+
+<div class="file-box">
+<b>📁 CSV File Upload करो</b><br>या नीचे Text Paste करो<br>
+<input type="file" id="csvFile" accept=".csv,.txt" onchange="readFile(this)">
+</div>
+
+<textarea id="csvInput" placeholder='CSV यहाँ डालो...&#10;name,age,city&#10;Rahul,20,Bareilly&#10;Priya,22,Delhi&#10;Aman,21,Lucknow'></textarea>
+<div class="opt">
+<label><input type="checkbox" id="pretty" checked> Pretty JSON</label>
+<label><input type="checkbox" id="firstRowHeader" checked> पहली Line Header है</label>
+<label>Delimiter: <select id="delim"><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="|">Pipe (|)</option><option value="\t">Tab</option></select></label>
+</div>
+<div class="row">
+<button style="background:#f83600;color:#fff" onclick="convert()">CSV → JSON</button>
+<button style="background:#111;color:#fff" onclick="copyResult()">Copy JSON</button>
+<button style="background:#ff9800;color:#fff" onclick="downloadResult()">Download .json</button>
+</div>
+<textarea id="jsonOutput" placeholder="JSON यहाँ आएगा..." readonly></textarea>
+<div id="tablePreview"></div>
+<div class="row">
+<button style="background:#eee;color:#333" onclick="loadSample()">Sample CSV</button>
+<button style="background:#eee;color:#333" onclick="clearAll()">Clear All</button>
+<button style="background:#eee;color:#333" onclick="reverseConvert()">JSON → CSV</button>
+</div>
+</div>
+
+<div class="how"><b>कैसे Use करें?</b><br>1. Pay → Auto Unlock<br>2. CSV File Upload करो या Paste करो → Convert दबाओ<br>3. Copy / Download कर लो</div>
+</div>
+
+<script>
+// ===== RAZORPAY AUTO PAY =====
+const TOOL_KEY = 'unlocked_csv_to_json_v1';
+const PRICE_IN_PAISE = 2900;
+window.onload = function(){ if(localStorage.getItem(TOOL_KEY)==='yes'){ showTool(); } };
+function showTool(){ document.getElementById('paywall').style.display='none'; document.getElementById('toolArea').style.display='block'; }
+function lockAgain(){ localStorage.removeItem(TOOL_KEY); location.reload(); }
+function payNow(){
+  var RAZORPAY_KEY = "rzp_test_YOUR_KEY_ID_HERE";
+  var options = {
+    "key": RAZORPAY_KEY,
+    "amount": PRICE_IN_PAISE,
+    "currency": "INR",
+    "name": "AllFreeStore",
+    "description": "CSV to JSON Converter - Lifetime Access",
+    "handler": function(response){
+      localStorage.setItem(TOOL_KEY,'yes');
+      localStorage.setItem(TOOL_KEY+'_payment_id', response.razorpay_payment_id);
+      localStorage.setItem(TOOL_KEY+'_date', new Date().toLocaleString('en-IN'));
+      alert('Payment Successful ✅\nTool Unlock हो गया!');
+      showTool();
+    },
+    "theme": { "color": "#f83600" },
+    "modal": { "ondismiss": function(){ alert('Payment Cancel हो गया।'); } }
+  };
+  var rzp = new Razorpay(options);
+  rzp.on('payment.failed', function(res){ alert('Payment Fail: '+res.error.description); });
+  rzp.open();
+}
+
+// ===== TOOL LOGIC - 100% Browser में =====
+function parseCSV(text, delim){
+  let rows=[], curRow=[], cur='', inQ=false;
+  if(delim==='\\t') delim='\t';
+  for(let i=0;i<text.length;i++){
+    let ch=text[i];
+    if(ch==='"'){
+      if(inQ && text[i+1]==='"'){ cur+='"'; i++; }
+      else inQ=!inQ;
+    } else if(ch===delim && !inQ){ curRow.push(cur); cur=''; }
+    else if((ch==='\n' || ch==='\r') && !inQ){
+      if(ch==='\r' && text[i+1]==='\n') i++;
+      curRow.push(cur); cur=''; rows.push(curRow); curRow=[];
+    } else cur+=ch;
+  }
+  if(cur!=='' || curRow.length>0){ curRow.push(cur); rows.push(curRow); }
+  return rows.filter(r=>r.join('').trim()!=='');
+}
+function convert(){
+  let csv = document.getElementById('csvInput').value.trim();
+  if(!csv){ alert('CSV डालो यार!'); return; }
+  let delim = document.getElementById('delim').value;
+  let rows = parseCSV(csv, delim);
+  if(rows.length<1){ alert('CSV समझ नहीं आया!'); return; }
+  let hasHeader = document.getElementById('firstRowHeader').checked;
+  let headers = hasHeader ? rows[0] : rows[0].map((_,i)=>'col'+(i+1));
+  let dataRows = hasHeader ? rows.slice(1) : rows;
+  let json = dataRows.map(r=>{
+    let obj={};
+    headers.forEach((h,i)=>{ let v=r[i]!==undefined?r[i].trim():''; if(!isNaN(v) && v!=='') v=Number(v); obj[h.trim()]=v; });
+    return obj;
+  });
+  let pretty = document.getElementById('pretty').checked;
+  document.getElementById('jsonOutput').value = pretty ? JSON.stringify(json, null, 2) : JSON.stringify(json);
+  // Table Preview
+  let html='<table><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+  dataRows.slice(0,10).forEach(r=>{ html+='<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>'; });
+  html+='</table><p style="font-size:12px;color:#888;margin-top:6px">Total Rows: '+json.length+' | Preview: पहले 10 Rows</p>';
+  document.getElementById('tablePreview').innerHTML=html;
+}
+function copyResult(){
+  let v=document.getElementById('jsonOutput').value;
+  if(!v){alert('पहले Convert करो!');return;}
+  navigator.clipboard.writeText(v).then(()=>alert('Copy हो गया ✅'));
+}
+function downloadResult(){
+  let v=document.getElementById('jsonOutput').value;
+  if(!v){alert('पहले Convert करो!');return;}
+  let blob=new Blob([v],{type:'application/json'});
+  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='csv-to-json.json'; a.click();
+}
+function readFile(input){
+  let f=input.files[0]; if(!f) return;
+  let reader=new FileReader();
+  reader.onload=function(e){ document.getElementById('csvInput').value=e.target.result; alert('File Load हो गई ✅ अब Convert दबाओ'); };
+  reader.readAsText(f);
+}
+function loadSample(){ document.getElementById('csvInput').value='name,age,city,marks\nRahul,20,Bareilly,90\nPriya,22,Delhi,85\nAman,21,Lucknow,88'; }
+function reverseConvert(){
+  let j=document.getElementById('jsonOutput').value.trim();
+  if(!j){ alert('पहले CSV → JSON करो, फिर JSON → CSV होगा'); return; }
+  try{
+    let arr=JSON.parse(j); if(!Array.isArray(arr)) arr=[arr];
+    let heads=Object.keys(arr[0]);
+    let csv=heads.join(',')+'\n'+arr.map(o=>heads.map(h=>o[h]).join(',')).join('\n');
+    document.getElementById('csvInput').value=csv;
+    alert('JSON → CSV हो गया, ऊपर देखो ✅');
+  }catch(e){ alert('JSON गलत है!'); }
+}
+function clearAll(){ document.getElementById('csvInput').value=''; document.getElementById('jsonOutput').value=''; document.getElementById('tablePreview').innerHTML=''; document.getElementById('csvFile').value=''; }
+</script>
+</body>
+</html>
