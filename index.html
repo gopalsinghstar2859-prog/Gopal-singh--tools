@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SQL to JSON Converter - Premium</title>
+<title>CSV to JSON Converter - Premium</title>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#11998e,#38ef7d);min-height:100vh;padding:15px}
+body{background:linear-gradient(135deg,#f83600,#f9d423);min-height:100vh;padding:15px}
 .container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-h1{text-align:center;color:#11998e;font-size:26px}
+h1{text-align:center;color:#f83600;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
 .paywall{background:linear-gradient(135deg,#111,#222);color:#fff;border-radius:16px;padding:22px;text-align:center}
 .price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
@@ -17,7 +17,7 @@ p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
 .pay-btn{width:100%;padding:15px;border:none;border-radius:12px;background:#ffd200;font-weight:800;font-size:17px;cursor:pointer;margin:15px 0}
 .small{font-size:12px;color:#aaa;line-height:1.6}
 textarea{width:100%;height:200px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
-textarea:focus{border-color:#11998e}
+textarea:focus{border-color:#f83600}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
@@ -26,16 +26,19 @@ button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointe
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .how{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
 .opt{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:13px}
-.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px}
-.stat span{background:#f1f1f1;padding:6px 10px;border-radius:15px}
+.file-box{border:2px dashed #ddd;border-radius:12px;padding:16px;text-align:center;margin:10px 0;font-size:13px;background:#fafafa}
+.file-box input{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;overflow:auto;display:block}
+table th,table td{border:1px solid #ddd;padding:7px 10px;white-space:nowrap}
+table th{background:#f83600;color:#fff}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>🗄️ SQL to JSON Converter</h1>
-<p class="sub">SQL INSERT Query को JSON में बदलो - 100% Online चलेगा</p>
+<h1>📊 CSV to JSON Converter</h1>
+<p class="sub">CSV File / Text को JSON में बदलो - 100% Online चलेगा</p>
 
 <div id="paywall" class="paywall">
 <h2>🔒 Premium Tool</h2>
 <p>1 बार Pay करो, Lifetime Unlock। कोई Screenshot / UTR नहीं।</p>
-<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime
+<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</
