@@ -3,161 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTML to Markdown Converter - Premium Tool</title>
+<title>JavaScript Code Tester - Premium</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#00b09b,#96c93d);min-height:100vh;padding:15px}
-.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-h1{text-align:center;color:#00b09b;font-size:26px}
+body{background:linear-gradient(135deg,#0f2027,#2c5364);min-height:100vh;padding:15px}
+.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+h1{text-align:center;color:#0f2027;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
-.paywall{background:linear-gradient(135deg,#111,#333);color:#fff;border-radius:16px;padding:22px;text-align:center;margin-bottom:18px}
-.paywall .price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
-.paywall .price s{font-size:18px;color:#aaa}
-.pay-btn{display:block;background:#ffd200;color:#111;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;font-size:16px;margin:15px 0}
-input{width:100%;padding:13px;border:2px solid #eee;border-radius:10px;font-size:14px;outline:none;margin-bottom:10px}
-button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
-.btn-unlock{width:100%;background:#22c55e;color:#fff}
-.btn-demo{width:100%;background:#eee;color:#333;margin-top:10px}
-textarea{width:100%;height:210px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
-textarea:focus{border-color:#00b09b}
+.paywall{background:linear-gradient(135deg,#111,#222);color:#fff;border-radius:16px;padding:22px;text-align:center}
+.price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
+.price s{font-size:18px;color:#aaa}
+.pay-btn{width:100%;padding:15px;border:none;border-radius:12px;background:#ffd200;font-weight:800;font-size:17px;cursor:pointer;margin:15px 0}
+.pay-btn:active{transform:scale(.98)}
+.small{font-size:12px;color:#aaa;line-height:1.6}
+textarea{width:100%;height:220px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical;background:#1e1e1e;color:#d4d4d4}
+textarea:focus{border-color:#0f2027}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
+button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
 .tool-area{display:none}
 .badge{background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.opt{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.output{background:#111;color:#0f0;padding:14px;border-radius:12px;font-family:monospace;font-size:13px;min-height:120px;white-space:pre-wrap;overflow:auto}
+.output.error{color:#ff6b6b}
 .how{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
-.preview{background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;margin-top:10px;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>📝 HTML to Markdown Converter</h1>
-<p class="sub">HTML को Markdown में बदलो - Blog / README के लिए</p>
+<h1>⚡ JavaScript Code Tester</h1>
+<p class="sub">JS Code लिखो → Run करो → Error + Output देखो - Online 100% चलेगा</p>
 
 <div id="paywall" class="paywall">
-<h2>🔒 Premium Tool - Unlock करो</h2>
-<p>1 बार Unlock करो, हमेशा के लिए तुम्हारा। ✅ Unlimited Use ✅ Lifetime</p>
+<h2>🔒 Premium Tool</h2>
+<p>1 बार Pay करो, Lifetime Unlock। कोई Screenshot / UTR नहीं देना है।</p>
 <div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</span></div>
-<a class="pay-btn" href="upi://pay?pa=YOUR-UPI-ID@okhdfc&pn=AllFreeStore&am=29&cu=INR&tn=HTML-to-Markdown" target="_blank">💳 ₹29 Pay करो - UPI से</a>
-<div style="font-size:12px;color:#888;margin:8px 0">Pay के बाद UTR डालो, Auto Unlock हो जाएगा</div>
-<input type="text" id="utrInput" placeholder="UTR नंबर डालो - e.g. 412345678901">
-<button class="btn-unlock" onclick="unlockWithUTR()">✅ Verify & Unlock</button>
-<button class="btn-demo" onclick="tryDemo()">👀 1 बार Free Demo</button>
+<button class="pay-btn" onclick="payNow()">💳 ₹29 Pay करो - Auto Unlock होगा</button>
+<p class="small">✅ GPay / PhonePe / Paytm / Card / UPI - सब चलेगा<br>✅ Pay होते ही Tool अपने आप खुल जाएगा<br>✅ दोबारा Pay नहीं करना पड़ेगा, Browser याद रखेगा</p>
 </div>
 
 <div id="toolArea" class="tool-area">
-<div class="top"><span class="badge">✅ UNLOCKED</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
-<textarea id="htmlInput" placeholder='HTML यहाँ डालो...&#10;<h1>Hello</h1><p>Ye <b>Bold</b> hai</p><ul><li>Point 1</li><li>Point 2</li></ul>'></textarea>
-<div class="opt">
-<label><input type="checkbox" id="keepLinks" checked> Links रखो</label>
-<label><input type="checkbox" id="keepImages" checked> Images रखो</label>
-</div>
+<div class="top"><span class="badge">✅ UNLOCKED - Premium</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
+<textarea id="jsInput" placeholder='// JS Code यहाँ लिखो...&#10;let name = "Rahul";&#10;console.log("Hello " + name);&#10;let a = 10 + 20;&#10;console.log("Total: " + a);'></textarea>
 <div class="row">
-<button style="background:#00b09b;color:#fff" onclick="convert()">HTML → Markdown</button>
-<button style="background:#111;color:#fff" onclick="copyResult()">Copy Markdown</button>
-<button style="background:#ff9800;color:#fff" onclick="downloadResult()">Download .md</button>
+<button style="background:#22c55e;color:#fff" onclick="runCode()">▶️ Run Code</button>
+<button style="background:#111;color:#fff" onclick="loadSample()">Sample Code</button>
+<button style="background:#eee;color:#333" onclick="clearAll()">Clear</button>
 </div>
-<textarea id="mdOutput" placeholder="Markdown यहाँ आएगा..." readonly></textarea>
+<div id="outputBox" class="output">Output यहाँ आएगा...</div>
 <div class="row">
-<button style="background:#eee;color:#333" onclick="loadSample()">Sample Load करो</button>
-<button style="background:#eee;color:#333" onclick="clearAll()">Clear All</button>
-<button style="background:#eee;color:#333" onclick="showPreview()">Preview देखो</button>
+<button style="background:#ff9800;color:#fff" onclick="copyCode()">Copy Code</button>
+<button style="background:#0f2027;color:#fff" onclick="copyOutput()">Copy Output</button>
+<button style="background:#eee;color:#333" onclick="formatCode()">Format Code</button>
 </div>
-<div id="previewBox" class="preview" style="display:none"></div>
 </div>
 
-<div class="how"><b>कैसे Use करें?</b><br>1. Pay → UTR → Unlock<br>2. HTML Paste करो → Convert दबाओ<br>3. Copy / Download .md कर लो</div>
+<div class="how"><b>कैसे Use करें?</b><br>1. Pay बटन दबाओ → UPI / Card से Pay करो<br>2. Pay होते ही Tool Auto खुल जाएगा<br>3. Code लिखो → Run दबाओ → Output देखो</div>
 </div>
 
 <script>
-const TOOL_KEY = 'unlocked_html_to_markdown';
-window.onload = function(){ if(localStorage.getItem(TOOL_KEY)==='yes'){ showTool(); } };
-function showTool(){ document.getElementById('paywall').style.display='none'; document.getElementById('toolArea').style.display='block'; }
-function unlockWithUTR(){
-  let utr = document.getElementById('utrInput').value.trim();
-  if(utr.length < 10){ alert('सही UTR डालो यार! 12 Digit वाला।'); return; }
-  localStorage.setItem(TOOL_KEY,'yes');
-  localStorage.setItem(TOOL_KEY+'_utr', utr);
-  alert('Payment Verify हो गया ✅ Tool Unlock हो गया!');
-  showTool();
+// ===== AUTO PAY - RAZORPAY - बिना Screenshot के =====
+const TOOL_KEY = 'unlocked_js_tester_v1';
+const PRICE_IN_PAISE = 2900; // ₹29 = 2900 paise
+
+window.onload = function(){
+  // अगर पहले Pay हो चुका है, तो सीधे Tool खोलो
+  if(localStorage.getItem(TOOL_KEY)==='yes'){
+    showTool();
+  }
+};
+function showTool(){
+  document.getElementById('paywall').style.display='none';
+  document.getElementById('toolArea').style.display='block';
 }
-function tryDemo(){ alert('Demo Mode - 1 बार Convert कर सकते हो। पूरा Use करने के लिए ₹29 में Unlock करो।'); document.getElementById('toolArea').style.display='block'; }
 function lockAgain(){ localStorage.removeItem(TOOL_KEY); location.reload(); }
 
-function convert(){
-  let html = document.getElementById('htmlInput').value.trim();
-  if(!html){ alert('HTML डालो यार!'); return; }
-  let div = document.createElement('div');
-  div.innerHTML = html;
-  let md = '';
-  function walk(node){
-    for(let n of node.childNodes){
-      if(n.nodeType===3){ md += n.textContent; continue; }
-      if(n.nodeType!==1) continue;
-      let tag = n.tagName.toLowerCase();
-      let inner = '';
-      // inner text ke liye recursive simple
-      let temp = '';
-      let oldMd = md; md='';
-      walk(n);
-      inner = md; md = oldMd;
-      if(tag==='h1') md += '\n# '+inner.trim()+'\n\n';
-      else if(tag==='h2') md += '\n## '+inner.trim()+'\n\n';
-      else if(tag==='h3') md += '\n### '+inner.trim()+'\n\n';
-      else if(tag==='h4') md += '\n#### '+inner.trim()+'\n\n';
-      else if(tag==='p') md += inner.trim()+'\n\n';
-      else if(tag==='br') md += '\n';
-      else if(tag==='b' || tag==='strong') md += '**'+inner.trim()+'**';
-      else if(tag==='i' || tag==='em') md += '*'+inner.trim()+'*';
-      else if(tag==='code') md += '`'+inner.trim()+'`';
-      else if(tag==='pre') md += '\n```\n'+n.textContent.trim()+'\n```\n\n';
-      else if(tag==='a'){
-        if(document.getElementById('keepLinks').checked) md += '['+inner.trim()+']('+n.getAttribute('href')+')';
-        else md += inner;
-      }
-      else if(tag==='img'){
-        if(document.getElementById('keepImages').checked) md += '!['+(n.getAttribute('alt')||'')+']('+n.getAttribute('src')+')\n\n';
-      }
-      else if(tag==='ul' || tag==='ol'){
-        let items = n.querySelectorAll(':scope > li');
-        items.forEach((li,i)=>{
-          let txt = li.textContent.trim();
-          if(tag==='ul') md += '- '+txt+'\n';
-          else md += (i+1)+'. '+txt+'\n';
-        });
-        md += '\n';
-      }
-      else if(tag==='li'){ /* handled in ul */ }
-      else if(tag==='blockquote') md += '> '+inner.trim()+'\n\n';
-      else if(tag==='hr') md += '\n---\n\n';
-      else md += inner;
-    }
-  }
-  walk(div);
-  // clean extra lines
-  md = md.replace(/\n{3,}/g,'\n\n').trim();
-  document.getElementById('mdOutput').value = md;
-  document.getElementById('previewBox').style.display='none';
-}
-function copyResult(){
-  let v=document.getElementById('mdOutput').value;
-  if(!v){alert('पहले Convert करो!');return;}
-  navigator.clipboard.writeText(v).then(()=>alert('Copy हो गया ✅'));
-}
-function downloadResult(){
-  let v=document.getElementById('mdOutput').value;
-  if(!v){alert('पहले Convert करो!');return;}
-  let blob=new Blob([v],{type:'text/markdown'});
-  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='converted.md'; a.click();
-}
-function loadSample(){ document.getElementById('htmlInput').value = '<h1>Hello Bareilly</h1>\n<p>Ye <b>Bold</b> aur <i>Italic</i> hai</p>\n<ul><li>Point 1</li><li>Point 2</li></ul>\n<p>Visit <a href="https://google.com">Google</a></p>'; }
-function clearAll(){ document.getElementById('htmlInput').value=''; document.getElementById('mdOutput').value=''; document.getElementById('previewBox').style.display='none'; }
-function showPreview(){
-  let v=document.getElementById('mdOutput').value;
-  if(!v){alert('पहले Convert करो!');return;}
-  let p=document.getElementById('previewBox'); p.style.display='block'; p.innerText=v;
-}
-</script>
-</body>
-</html>
+function payNow(){
+  // 👇👇 यहाँ अपनी Razorpay KEY_ID डालो - razorpay.com से मिलेगी (Free) 👇👇
+  var RAZORPAY_KEY = "rzp_test_YOUR_KEY_ID_HERE"; // Test Key डालो पहले, फिर Live Key
+
+  var options = {
+    "key": RAZORPAY_KEY,
+    "amount": PRICE_IN_PAISE,
+    "currency": "INR",
+    "name": "AllFreeStore",
+    "description": "JavaScript Code Tester - Lifetime Access",
+    "image": "https://via.placeholder.com/100",
+    "handler": function (response){
+      // ✅ PAYMENT SUCCESS - यहाँ AUTO UNLOCK होगा
+      // response
