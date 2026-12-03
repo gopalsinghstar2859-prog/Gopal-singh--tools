@@ -3,93 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JavaScript Code Tester - Premium</title>
+<title>SQL to JSON Converter - Premium</title>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#0f2027,#2c5364);min-height:100vh;padding:15px}
-.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-h1{text-align:center;color:#0f2027;font-size:26px}
+body{background:linear-gradient(135deg,#11998e,#38ef7d);min-height:100vh;padding:15px}
+.container{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+h1{text-align:center;color:#11998e;font-size:26px}
 p.sub{text-align:center;color:#666;margin:8px 0 18px;font-size:14px}
 .paywall{background:linear-gradient(135deg,#111,#222);color:#fff;border-radius:16px;padding:22px;text-align:center}
 .price{font-size:38px;font-weight:800;color:#ffd200;margin:10px 0}
 .price s{font-size:18px;color:#aaa}
 .pay-btn{width:100%;padding:15px;border:none;border-radius:12px;background:#ffd200;font-weight:800;font-size:17px;cursor:pointer;margin:15px 0}
-.pay-btn:active{transform:scale(.98)}
 .small{font-size:12px;color:#aaa;line-height:1.6}
-textarea{width:100%;height:220px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical;background:#1e1e1e;color:#d4d4d4}
-textarea:focus{border-color:#0f2027}
+textarea{width:100%;height:200px;padding:13px;border:2px solid #eee;border-radius:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
+textarea:focus{border-color:#11998e}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 button{padding:13px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
 .tool-area{display:none}
 .badge{background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.output{background:#111;color:#0f0;padding:14px;border-radius:12px;font-family:monospace;font-size:13px;min-height:120px;white-space:pre-wrap;overflow:auto}
-.output.error{color:#ff6b6b}
 .how{background:#fff8e1;padding:12px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+.opt{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.stat span{background:#f1f1f1;padding:6px 10px;border-radius:15px}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>⚡ JavaScript Code Tester</h1>
-<p class="sub">JS Code लिखो → Run करो → Error + Output देखो - Online 100% चलेगा</p>
+<h1>🗄️ SQL to JSON Converter</h1>
+<p class="sub">SQL INSERT Query को JSON में बदलो - 100% Online चलेगा</p>
 
 <div id="paywall" class="paywall">
 <h2>🔒 Premium Tool</h2>
-<p>1 बार Pay करो, Lifetime Unlock। कोई Screenshot / UTR नहीं देना है।</p>
-<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime</span></div>
-<button class="pay-btn" onclick="payNow()">💳 ₹29 Pay करो - Auto Unlock होगा</button>
-<p class="small">✅ GPay / PhonePe / Paytm / Card / UPI - सब चलेगा<br>✅ Pay होते ही Tool अपने आप खुल जाएगा<br>✅ दोबारा Pay नहीं करना पड़ेगा, Browser याद रखेगा</p>
-</div>
-
-<div id="toolArea" class="tool-area">
-<div class="top"><span class="badge">✅ UNLOCKED - Premium</span><span style="font-size:12px;color:#888" onclick="lockAgain()">Lock 🔒</span></div>
-<textarea id="jsInput" placeholder='// JS Code यहाँ लिखो...&#10;let name = "Rahul";&#10;console.log("Hello " + name);&#10;let a = 10 + 20;&#10;console.log("Total: " + a);'></textarea>
-<div class="row">
-<button style="background:#22c55e;color:#fff" onclick="runCode()">▶️ Run Code</button>
-<button style="background:#111;color:#fff" onclick="loadSample()">Sample Code</button>
-<button style="background:#eee;color:#333" onclick="clearAll()">Clear</button>
-</div>
-<div id="outputBox" class="output">Output यहाँ आएगा...</div>
-<div class="row">
-<button style="background:#ff9800;color:#fff" onclick="copyCode()">Copy Code</button>
-<button style="background:#0f2027;color:#fff" onclick="copyOutput()">Copy Output</button>
-<button style="background:#eee;color:#333" onclick="formatCode()">Format Code</button>
-</div>
-</div>
-
-<div class="how"><b>कैसे Use करें?</b><br>1. Pay बटन दबाओ → UPI / Card से Pay करो<br>2. Pay होते ही Tool Auto खुल जाएगा<br>3. Code लिखो → Run दबाओ → Output देखो</div>
-</div>
-
-<script>
-// ===== AUTO PAY - RAZORPAY - बिना Screenshot के =====
-const TOOL_KEY = 'unlocked_js_tester_v1';
-const PRICE_IN_PAISE = 2900; // ₹29 = 2900 paise
-
-window.onload = function(){
-  // अगर पहले Pay हो चुका है, तो सीधे Tool खोलो
-  if(localStorage.getItem(TOOL_KEY)==='yes'){
-    showTool();
-  }
-};
-function showTool(){
-  document.getElementById('paywall').style.display='none';
-  document.getElementById('toolArea').style.display='block';
-}
-function lockAgain(){ localStorage.removeItem(TOOL_KEY); location.reload(); }
-
-function payNow(){
-  // 👇👇 यहाँ अपनी Razorpay KEY_ID डालो - razorpay.com से मिलेगी (Free) 👇👇
-  var RAZORPAY_KEY = "rzp_test_YOUR_KEY_ID_HERE"; // Test Key डालो पहले, फिर Live Key
-
-  var options = {
-    "key": RAZORPAY_KEY,
-    "amount": PRICE_IN_PAISE,
-    "currency": "INR",
-    "name": "AllFreeStore",
-    "description": "JavaScript Code Tester - Lifetime Access",
-    "image": "https://via.placeholder.com/100",
-    "handler": function (response){
-      // ✅ PAYMENT SUCCESS - यहाँ AUTO UNLOCK होगा
-      // response
+<p>1 बार Pay करो, Lifetime Unlock। कोई Screenshot / UTR नहीं।</p>
+<div class="price"><s>₹99</s> ₹29 <span style="font-size:14px;color:#fff">/ Lifetime
