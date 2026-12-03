@@ -1,743 +1,173 @@
-    
-<!DOCTYPE html>
-<html lang="en">
+ <!DOCTYPE html>
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Gopal Singh Tools - Screen Recorder</title>
-
-<!-- RecordRTC Library -->
-<script src="https://cdn.jsdelivr.net/npm/recordrtc@5.6.2/RecordRTC.min.js"></script>
-
+<title>All Calculator - Online Tools</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    padding: 20px;
-    color: #fff;
-    background: linear-gradient(135deg, #141e30, #243b55, #512da8);
-}
-
-.container {
-    width: 100%;
-    max-width: 750px;
-    margin: 20px auto;
-    padding: 25px;
-    border-radius: 20px;
-    background: #fff;
-    color: #222;
-    box-shadow: 0 10px 35px rgba(0,0,0,.25);
-}
-
-header {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.logo {
-    font-size: 38px;
-    margin-bottom: 8px;
-}
-
-header h1 {
-    color: #6938d3;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-header p {
-    color: #666;
-    font-size: 14px;
-}
-
-.preview-box {
-    width: 100%;
-    background: #111;
-    border-radius: 15px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    border: 3px solid #e8e1ff;
-}
-
-video {
-    display: block;
-    width: 100%;
-    height: 300px;
-    object-fit: contain;
-    background: #111;
-}
-
-.timer {
-    text-align: center;
-    font-size: 35px;
-    font-weight: bold;
-    color: #6938d3;
-    margin: 20px 0;
-    font-variant-numeric: tabular-nums;
-}
-
-.status {
-    text-align: center;
-    padding: 12px;
-    border-radius: 10px;
-    background: #f2edff;
-    color: #6938d3;
-    margin-bottom: 20px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.settings {
-    background: #f7f5ff;
-    border: 1px solid #e6ddff;
-    padding: 18px;
-    border-radius: 13px;
-    margin-bottom: 20px;
-}
-
-.settings h3 {
-    color: #512da8;
-    margin-bottom: 12px;
-}
-
-.setting-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 13px 0;
-    color: #333;
-    font-size: 15px;
-}
-
-.setting-row input {
-    width: 18px;
-    height: 18px;
-    accent-color: #6938d3;
-}
-
-.button-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-button {
-    border: none;
-    padding: 14px 10px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #fff;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    filter: brightness(1.08);
-}
-
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-.start { background: #16a34a; }
-.pause { background: #e99a12; }
-.resume { background: #0785a8; }
-.stop { background: #dc2626; }
-.download { background: #6938d3; }
-.reset { background: #475569; }
-
-.info {
-    margin-top: 22px;
-    padding: 15px;
-    background: #fff8e7;
-    border-left: 4px solid #f59e0b;
-    border-radius: 8px;
-    color: #555;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-footer {
-    text-align: center;
-    color: #777;
-    font-size: 13px;
-    margin-top: 25px;
-}
-
-@media(max-width: 500px) {
-    body { padding: 10px; }
-    .container { padding: 17px; }
-    header h1 { font-size: 22px; }
-    video { height: 210px; }
-    .timer { font-size: 29px; }
-    button { font-size: 13px; padding: 13px 7px; }
-}
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#fff8e1;padding:12px}
+  .box{max-width:520px;margin:auto;background:#fff;border-radius:18px;box-shadow:0 4px 25px rgba(0,0,0,.12);padding:18px}
+  h2{text-align:center;color:#b8860b;margin:5px 0}
+  p.sub{text-align:center;color:#666;font-size:13px;margin:0}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;background:#f1f1f1;border-radius:14px;padding:6px;margin:14px 0}
+  .tabs button{flex:1;min-width:90px;border:none;padding:10px 6px;border-radius:10px;cursor:pointer;font-weight:bold;background:transparent;font-size:13px}
+  .tabs button.active{background:#1a56db;color:#fff}
+  .tab{display:none}
+  .tab.active{display:block}
+  label{font-weight:bold;display:block;margin-top:13px;font-size:14px}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .btn{width:100%;background:#1a56db;color:#fff;border:none;padding:14px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:18px;cursor:pointer}
+  .result{background:#f0f7ff;border-radius:12px;padding:15px;margin-top:16px;text-align:center;line-height:1.7}
+  .result b{font-size:24px}
+  .green{color:green;font-weight:bold}
+  #calcDisplay{width:100%;padding:14px;font-size:22px;text-align:right;border:1px solid #ddd;border-radius:10px;margin-top:10px;background:#f9f9f9}
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .keys button{padding:14px;font-size:18px;border:none;border-radius:10px;background:#f1f1f1;cursor:pointer}
+  .keys button.eq{background:#1a56db;color:#fff}.keys button.clr{background:#ff5252;color:#fff}
+  .small{font-size:12px;color:#888;text-align:center;margin-top:10px}
+  .seg{display:flex;background:#eee;border-radius:20px;padding:4px;margin-top:8px}
+  .seg button{flex:1;border:none;padding:9px;border-radius:16px;cursor:pointer;font-weight:bold}
+  .seg button.active{background:#1a56db;color:#fff}
 </style>
 </head>
-
 <body>
+<div class="box">
+  <h2>🧮 All Calculator - Online Tools</h2>
+  <p class="sub">सब कुछ एक जगह - फ्री, फास्ट, मोबाइल फ्रेंडली</p>
 
-<div class="container">
+  <div class="tabs">
+    <button class="active" onclick="showTab('gold',this)">🪙 Gold SIP</button>
+    <button onclick="showTab('normal',this)">🧮 Normal</button>
+    <button onclick="showTab('emi',this)">🏦 EMI</button>
+    <button onclick="showTab('age',this)">🎂 Age</button>
+    <button onclick="showTab('gst',this)">🧾 GST</button>
+  </div>
 
-<header>
-    <div class="logo">🎥</div>
-    <h1>Gopal Singh Tools</h1>
-    <p>Free Online Screen Recorder</p>
-</header>
+  <!-- GOLD SIP -->
+  <div id="gold" class="tab active">
+    <div class="seg">
+      <button id="dailyBtn" class="active" onclick="setMode('daily')">Daily</button>
+      <button id="monthlyBtn" onclick="setMode('monthly')">Monthly</button>
+    </div>
+    <label>कितने रुपये की SIP?</label>
+    <input type="number" id="amount" value="50" oninput="calcGold()">
+    <div class="row">
+      <div><label>सोने का रेट (1 ग्राम)</label><input type="number" id="goldRate" value="12671" oninput="calcGold()"></div>
+      <div><label>कितने साल?</label><select id="years" onchange="calcGold()"><option value="1">1 साल</option><option value="3">3 साल</option><option value="5" selected>5 साल</option><option value="10">10 साल</option></select></div>
+    </div>
+    <label>हर साल सोना कितना % बढ़ेगा?</label>
+    <input type="number" id="growth" value="12" oninput="calcGold()">
+    <div class="result"><div>कुल बनेगा</div><b id="total">₹0</b><br>लगाया: <span id="invested">₹0</span> | मुनाफा: <span class="green" id="profit">₹0</span><br>सोना मिलेगा: <b id="grams">0 ग्राम</b></div>
+    <button class="btn" onclick="calcGold()">Calculate करो</button>
+  </div>
 
-<div class="preview-box">
-    <video id="preview" autoplay muted playsinline></video>
-</div>
+  <!-- NORMAL -->
+  <div id="normal" class="tab">
+    <input type="text" id="calcDisplay" readonly placeholder="0">
+    <div class="keys">
+      <button class="clr" onclick="clearCalc()">C</button><button onclick="addVal('%')">%</button><button onclick="backCalc()">⌫</button><button onclick="addVal('/')">÷</button>
+      <button onclick="addVal('7')">7</button><button onclick="addVal('8')">8</button><button onclick="addVal('9')">9</button><button onclick="addVal('*')">×</button>
+      <button onclick="addVal('4')">4</button><button onclick="addVal('5')">5</button><button onclick="addVal('6')">6</button><button onclick="addVal('-')">-</button>
+      <button onclick="addVal('1')">1</button><button onclick="addVal('2')">2</button><button onclick="addVal('3')">3</button><button onclick="addVal('+')">+</button>
+      <button onclick="addVal('0')">0</button><button onclick="addVal('00')">00</button><button onclick="addVal('.')">.</button><button class="eq" onclick="doCalc()">=</button>
+    </div>
+  </div>
 
-<div class="timer" id="timer">00:00:00</div>
+  <!-- EMI -->
+  <div id="emi" class="tab">
+    <label>लोन कितना चाहिए? (₹)</label>
+    <input type="number" id="loan" value="100000" oninput="calcEMI()">
+    <label>ब्याज कितना % सालाना?</label>
+    <input type="number" id="rate" value="12" oninput="calcEMI()">
+    <label>कितने महीने के लिए?</label>
+    <input type="number" id="months" value="12" oninput="calcEMI()">
+    <div class="result"><div>हर महीने EMI</div><b id="emiOut">₹0</b><br>कुल ब्याज: <span id="emiInterest">₹0</span> | कुल देना होगा: <span id="emiTotal">₹0</span></div>
+    <button class="btn" onclick="calcEMI()">EMI निकालो</button>
+  </div>
 
-<div class="status" id="status">
-    Ready to record your screen
-</div>
+  <!-- AGE -->
+  <div id="age" class="tab">
+    <label>जन्म तारीख चुनो</label>
+    <input type="date" id="dob" onchange="calcAge()">
+    <div class="result" id="ageOut">तारीख चुनो, उम्र आ जाएगी<br><b>---</b></div>
+    <button class="btn" onclick="calcAge()">Age निकालो</button>
+  </div>
 
-<div class="settings">
-    <h3>⚙️ Recording Settings</h3>
+  <!-- GST -->
+  <div id="gst" class="tab">
+    <label>बिना GST कीमत (₹)</label>
+    <input type="number" id="gstAmt" value="1000" oninput="calcGST()">
+    <label>GST % चुनो</label>
+    <select id="gstRate" onchange="calcGST()"><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+    <div class="seg">
+      <button id="addGstBtn" class="active" onclick="setGstMode('add')">GST जोड़ना है</button>
+      <button id="removeGstBtn" onclick="setGstMode('remove')">GST हटाना है</button>
+    </div>
+    <div class="result"><div id="gstLabel">GST सहित कीमत</div><b id="gstOut">₹0</b><br>GST की रकम: <span class="green" id="gstVal">₹0</span></div>
+    <button class="btn" onclick="calcGST()">GST निकालो</button>
+  </div>
 
-    <label class="setting-row">
-        <input type="checkbox" id="screenAudio" checked>
-        Record screen audio (if supported)
-    </label>
-
-    <label class="setting-row">
-        <input type="checkbox" id="micAudio">
-        Record microphone audio
-    </label>
-</div>
-
-<div class="button-grid">
-
-    <button class="start" id="startBtn">
-        ▶ Start Recording
-    </button>
-
-    <button class="pause" id="pauseBtn" disabled>
-        ⏸ Pause
-    </button>
-
-    <button class="resume" id="resumeBtn" disabled>
-        ▶ Resume
-    </button>
-
-    <button class="stop" id="stopBtn" disabled>
-        ⏹ Stop
-    </button>
-
-    <button class="download" id="downloadBtn" disabled>
-        ⬇ Download Video
-    </button>
-
-    <button class="reset" id="resetBtn">
-        ↻ Reset
-    </button>
-
-</div>
-
-<div class="info">
-    <strong>Important:</strong><br>
-    1. Allow screen sharing when your browser asks.<br>
-    2. Select the screen, window or browser tab you want to record.<br>
-    3. Screen audio depends on browser and device support.<br>
-    4. Microphone recording requires microphone permission.<br>
-    5. Screen recording requires a supported browser and HTTPS or localhost.
-</div>
-
-<footer>
-    © 2026 Gopal Singh Tools | Free Screen Recorder
-</footer>
-
+  <p class="small">* Gold और EMI का रिजल्ट अंदाज़ा है, असली रेट बैंक / दुकान पर अलग हो सकता है।</p>
 </div>
 
 <script>
-"use strict";
-
-// HTML Elements
-const preview = document.getElementById("preview");
-const timer = document.getElementById("timer");
-const statusText = document.getElementById("status");
-
-const startBtn = document.getElementById("startBtn");
-const pauseBtn = document.getElementById("pauseBtn");
-const resumeBtn = document.getElementById("resumeBtn");
-const stopBtn = document.getElementById("stopBtn");
-const downloadBtn = document.getElementById("downloadBtn");
-const resetBtn = document.getElementById("resetBtn");
-
-const screenAudioCheckbox = document.getElementById("screenAudio");
-const micAudioCheckbox = document.getElementById("micAudio");
-
-// Recording variables
-let recorder = null;
-let screenStream = null;
-let micStream = null;
-let recordingStream = null;
-let audioContext = null;
-let audioDestination = null;
-
-let recordedBlob = null;
-let previewURL = null;
-
-let elapsedTime = 0;
-let startTime = 0;
-let timerInterval = null;
-
-let isRecording = false;
-let isPaused = false;
-let isStopping = false;
-
-// Timer
-function formatTime(seconds) {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = Math.floor(seconds % 60);
-
-    return [
-        String(hours).padStart(2, "0"),
-        String(minutes).padStart(2, "0"),
-        String(secs).padStart(2, "0")
-    ].join(":");
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active'); btn.classList.add('active');
 }
-
-function updateTimer() {
-    const currentTime = isPaused
-        ? elapsedTime
-        : elapsedTime + (Date.now() - startTime) / 1000;
-
-    timer.textContent = formatTime(currentTime);
+let mode='daily';
+function setMode(m){ mode=m; document.getElementById('dailyBtn').classList.toggle('active',m==='daily'); document.getElementById('monthlyBtn').classList.toggle('active',m==='monthly'); document.getElementById('amount').value=m==='daily'?50:1500; calcGold(); }
+function calcGold(){
+  let amt=parseFloat(document.getElementById('amount').value)||0;
+  let rate=parseFloat(document.getElementById('goldRate').value)||12671;
+  let years=parseFloat(document.getElementById('years').value)||5;
+  let growth=parseFloat(document.getElementById('growth').value)||12;
+  let invested=mode==='daily'?amt*365*years:amt*12*years;
+  let future=invested*Math.pow(1+growth/100, years/2);
+  document.getElementById('total').innerText='₹'+Math.round(future).toLocaleString('en-IN');
+  document.getElementById('invested').innerText='₹'+Math.round(invested).toLocaleString('en-IN');
+  document.getElementById('profit').innerText='₹'+Math.round(future-invested).toLocaleString('en-IN');
+  document.getElementById('grams').innerText=(invested/rate).toFixed(2)+' ग्राम';
 }
-
-function startTimer() {
-    startTime = Date.now();
-    clearInterval(timerInterval);
-    timerInterval = setInterval(updateTimer, 250);
+calcGold();
+function addVal(v){ document.getElementById('calcDisplay').value+=v; }
+function clearCalc(){ document.getElementById('calcDisplay').value=''; }
+function backCalc(){ let d=document.getElementById('calcDisplay'); d.value=d.value.slice(0,-1); }
+function doCalc(){ try{ let v=document.getElementById('calcDisplay').value; document.getElementById('calcDisplay').value=eval(v); }catch(e){ document.getElementById('calcDisplay').value='Error'; } }
+function calcEMI(){
+  let P=parseFloat(document.getElementById('loan').value)||0;
+  let r=(parseFloat(document.getElementById('rate').value)||0)/1200;
+  let n=parseFloat(document.getElementById('months').value)||1;
+  let emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  let total=emi*n;
+  document.getElementById('emiOut').innerText='₹'+Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('emiInterest').innerText='₹'+Math.round(total-P).toLocaleString('en-IN');
+  document.getElementById('emiTotal').innerText='₹'+Math.round(total).toLocaleString('en-IN');
 }
-
-function pauseTimer() {
-    elapsedTime += (Date.now() - startTime) / 1000;
-    clearInterval(timerInterval);
-    updateTimer();
+calcEMI();
+function calcAge(){
+  let dob=document.getElementById('dob').value; if(!dob) return;
+  let b=new Date(dob), now=new Date();
+  let y=now.getFullYear()-b.getFullYear(), m=now.getMonth()-b.getMonth(), d=now.getDate()-b.getDate();
+  if(d<0){ m--; d+=new Date(now.getFullYear(),now.getMonth(),0).getDate(); }
+  if(m<0){ y--; m+=12; }
+  let totalDays=Math.floor((now-b)/(1000*60*60*24));
+  document.getElementById('ageOut').innerHTML='तुम्हारी उम्र है<br><b>'+y+' साल, '+m+' महीना, '+d+' दिन</b><br>कुल दिन: '+totalDays.toLocaleString('en-IN')+' दिन';
 }
-
-function resetTimer() {
-    clearInterval(timerInterval);
-    elapsedTime = 0;
-    startTime = 0;
-    timer.textContent = "00:00:00";
+let gstMode='add';
+function setGstMode(m){ gstMode=m; document.getElementById('addGstBtn').classList.toggle('active',m==='add'); document.getElementById('removeGstBtn').classList.toggle('active',m==='remove'); document.getElementById('gstLabel').innerText=m==='add'?'GST सहित कीमत':'बिना GST कीमत'; calcGST(); }
+function calcGST(){
+  let amt=parseFloat(document.getElementById('gstAmt').value)||0;
+  let rate=parseFloat(document.getElementById('gstRate').value)||18;
+  let out, gst;
+  if(gstMode==='add'){ gst=amt*rate/100; out=amt+gst; } else { out=amt/(1+rate/100); gst=amt-out; }
+  document.getElementById('gstOut').innerText='₹'+Math.round(out).toLocaleString('en-IN');
+  document.getElementById('gstVal').innerText='₹'+Math.round(gst).toLocaleString('en-IN');
 }
-
-// Status
-function setStatus(message) {
-    statusText.textContent = message;
-}
-
-// MIME type selection
-function getSupportedMimeType() {
-    if (!window.MediaRecorder) return "";
-
-    const types = [
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm"
-    ];
-
-    for (const type of types) {
-        if (MediaRecorder.isTypeSupported(type)) {
-            return type;
-        }
-    }
-
-    return "";
-}
-
-// Audio mixing
-async function prepareRecordingStream() {
-    const videoTracks = screenStream.getVideoTracks();
-
-    if (!videoTracks.length) {
-        throw new Error("No screen video track found.");
-    }
-
-    const audioTracks = [];
-
-    if (screenAudioCheckbox.checked) {
-        audioTracks.push(...screenStream.getAudioTracks());
-    }
-
-    if (micAudioCheckbox.checked) {
-        micStream = await navigator.mediaDevices.getUserMedia({
-            audio: true,
-            video: false
-        });
-
-        audioTracks.push(...micStream.getAudioTracks());
-    }
-
-    const tracks = [...videoTracks];
-
-    if (audioTracks.length > 0) {
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
-
-        if (!AudioContextClass) {
-            throw new Error("Audio recording is not supported.");
-        }
-
-        audioContext = new AudioContextClass();
-        await audioContext.resume();
-
-        audioDestination = audioContext.createMediaStreamDestination();
-
-        const audioStream = new MediaStream(audioTracks);
-
-        const audioSource =
-            audioContext.createMediaStreamSource(audioStream);
-
-        audioSource.connect(audioDestination);
-
-        tracks.push(...audioDestination.stream.getAudioTracks());
-    }
-
-    recordingStream = new MediaStream(tracks);
-}
-
-// Cleanup
-async function cleanupStreams() {
-    [screenStream, micStream, recordingStream].forEach(stream => {
-        if (stream) {
-            stream.getTracks().forEach(track => {
-                track.stop();
-            });
-        }
-    });
-
-    screenStream = null;
-    micStream = null;
-    recordingStream = null;
-
-    if (audioContext) {
-        try {
-            await audioContext.close();
-        } catch (error) {
-            console.warn("Audio cleanup:", error);
-        }
-        audioContext = null;
-        audioDestination = null;
-    }
-}
-
-// Button states
-function setRecordingButtons() {
-    startBtn.disabled = true;
-    pauseBtn.disabled = false;
-    resumeBtn.disabled = true;
-    stopBtn.disabled = false;
-    downloadBtn.disabled = true;
-}
-
-function setStoppedButtons() {
-    startBtn.disabled = false;
-    pauseBtn.disabled = true;
-    resumeBtn.disabled = true;
-    stopBtn.disabled = true;
-    downloadBtn.disabled = !recordedBlob;
-}
-
-// Start recording
-startBtn.addEventListener("click", async () => {
-
-    if (isRecording || isStopping) return;
-
-    if (!navigator.mediaDevices ||
-        !navigator.mediaDevices.getDisplayMedia) {
-        setStatus("Your browser does not support screen recording.");
-        return;
-    }
-
-    if (typeof RecordRTC === "undefined") {
-        setStatus("RecordRTC library failed to load. Check your internet.");
-        return;
-    }
-
-    if (!window.MediaRecorder) {
-        setStatus("MediaRecorder is not supported by this browser.");
-        return;
-    }
-
-    startBtn.disabled = true;
-    setStatus("Requesting screen permission...");
-
-    try {
-        recordedBlob = null;
-
-        if (previewURL) {
-            URL.revokeObjectURL(previewURL);
-            previewURL = null;
-        }
-
-        preview.pause();
-        preview.removeAttribute("src");
-        preview.load();
-        preview.controls = false;
-        preview.muted = true;
-
-        resetTimer();
-
-        screenStream = await navigator.mediaDevices.getDisplayMedia({
-            video: {
-                frameRate: 30
-            },
-            audio: screenAudioCheckbox.checked
-        });
-
-        await prepareRecordingStream();
-
-        preview.srcObject = screenStream;
-        await preview.play();
-
-        const mimeType = getSupportedMimeType();
-
-        const options = {
-            type: "video",
-            disableLogs: true,
-            bitsPerSecond: 2500000,
-            ...(mimeType ? { mimeType } : {})
-        };
-
-        recorder = RecordRTC(recordingStream, options);
-
-        recorder.startRecording();
-
-        isRecording = true;
-        isPaused = false;
-        isStopping = false;
-
-        setRecordingButtons();
-        startTimer();
-
-        setStatus("🔴 Recording in progress...");
-
-        screenStream.getVideoTracks()[0].addEventListener(
-            "ended",
-            stopRecording,
-            { once: true }
-        );
-
-    } catch (error) {
-        console.error(error);
-
-        await cleanupStreams();
-
-        isRecording = false;
-        isPaused = false;
-        isStopping = false;
-
-        setStoppedButtons();
-
-        setStatus("Error: " + (error.message || "Unable to start recording."));
-    }
-});
-
-// Pause recording
-pauseBtn.addEventListener("click", () => {
-
-    if (!recorder || !isRecording || isPaused || isStopping) return;
-
-    try {
-        recorder.pauseRecording();
-
-        pauseTimer();
-
-        isPaused = true;
-
-        pauseBtn.disabled = true;
-        resumeBtn.disabled = false;
-
-        setStatus("⏸ Recording paused");
-
-    } catch (error) {
-        console.error(error);
-        setStatus("Unable to pause recording.");
-    }
-});
-
-// Resume recording
-resumeBtn.addEventListener("click", () => {
-
-    if (!recorder || !isRecording || !isPaused || isStopping) return;
-
-    try {
-        recorder.resumeRecording();
-
-        isPaused = false;
-
-        startTimer();
-
-        pauseBtn.disabled = false;
-        resumeBtn.disabled = true;
-
-        setStatus("🔴 Recording in progress...");
-
-    } catch (error) {
-        console.error(error);
-        setStatus("Unable to resume recording.");
-    }
-});
-
-// Stop recording
-async function stopRecording() {
-
-    if (!recorder || !isRecording || isStopping) return;
-
-    isStopping = true;
-
-    if (!isPaused) {
-        pauseTimer();
-    }
-
-    isRecording = false;
-    isPaused = false;
-
-    pauseBtn.disabled = true;
-    resumeBtn.disabled = true;
-    stopBtn.disabled = true;
-
-    setStatus("Preparing your video...");
-
-    try {
-        recorder.stopRecording(async () => {
-
-            try {
-                recordedBlob = recorder.getBlob();
-
-                if (!recordedBlob || recordedBlob.size === 0) {
-                    throw new Error("Recording is empty. Please try again.");
-                }
-
-                preview.pause();
-                preview.srcObject = null;
-
-                await cleanupStreams();
-
-                previewURL = URL.createObjectURL(recordedBlob);
-                preview.src = previewURL;
-                preview.controls = true;
-                preview.muted = false;
-
-                await preview.play().catch(() => {});
-
-                setStatus("✅ Recording completed successfully!");
-
-                setStoppedButtons();
-
-                recorder = null;
-                isStopping = false;
-
-            } catch (error) {
-                console.error(error);
-
-                await cleanupStreams();
-
-                recorder = null;
-                isStopping = false;
-
-                setStoppedButtons();
-                setStatus(error.message || "Unable to prepare video.");
-            }
-        });
-
-    } catch (error) {
-        console.error(error);
-
-        await cleanupStreams();
-
-        recorder = null;
-        isStopping = false;
-
-        setStoppedButtons();
-        setStatus("Unable to stop recording.");
-    }
-}
-
-stopBtn.addEventListener("click", stopRecording);
-
-// Download video
-downloadBtn.addEventListener("click", () => {
-
-    if (!recordedBlob || recordedBlob.size === 0) return;
-
-    const url = URL.createObjectURL(recordedBlob);
-    const link = document.createElement("a");
-
-    const extension = recordedBlob.type.includes("mp4")
-        ? "mp4"
-        : "webm";
-
-    link.href = url;
-    link.download = "Gopal-Singh-Screen-Recording." + extension;
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-});
-
-// Reset
-resetBtn.addEventListener("click", async () => {
-
-    if (isRecording && !isStopping) {
-        setStatus("Stop recording before resetting.");
-        return;
-    }
-
-    if (isStopping) return;
-
-    clearInterval(timerInterval);
-
-    await cleanupStreams();
-
-    recorder = null;
-    recordedBlob = null;
-    isRecording = false;
-    isPaused = false;
-    isStopping = false;
-
-    if (previewURL) {
-        URL.revokeObjectURL(previewURL);
-        previewURL = null;
-    }
-
-    preview.pause();
-    preview.removeAttribute("src");
-    preview.load();
-    preview.srcObject = null;
-    preview.controls = false;
-    preview.muted = true;
-
-    resetTimer();
-
-    setStoppedButtons();
-
-    pauseBtn.disabled = true;
-    resumeBtn.disabled = true;
-
-    setStatus("Ready to record your screen.");
-});
+calcGST();
 </script>
-
 </body>
 </html>
